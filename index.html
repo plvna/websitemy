@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APCW – AI Strategy for Enterprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:   #FFFFFF;
+  --gray50:  #F7F7F6;
+  --gray100: #EFEFED;
+  --gray200: #E2E1DE;
+  --gray400: #AEADA8;
+  --gray600: #6B6A65;
+  --gray800: #2C2B28;
+  --black:   #0F0F0E;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--white);
+  color: var(--black);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ─── HERO CANVAS (white surround) ─── */
+.hero-canvas {
+  background: var(--white);
+  padding: 40px 80px 80px;
+}
+
+/* ─── HERO SECTION (full bleed) ─── */
+.hero-section {
+  position: relative;
+  min-height: 62vh;
+  background: linear-gradient(135deg,
+    #1a4a7a 0%,
+    #1e5799 15%,
+    #2878c8 35%,
+    #3b8fe0 55%,
+    #2060b0 75%,
+    #0d2e5a 100%
+  );
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+}
+
+/* SHOWCASE */
+.showcase-sec { background: var(--white); padding: 48px 80px 96px; }
+.showcase-wrap { max-width: 1200px; margin: 0 auto; }
+
+.sc-bento {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+/* ── LEFT tall card ── */
+.sc-left-card {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  background: var(--gray50);
+  border: 1px solid var(--gray200);
+  border-radius: 18px;
+  padding: 36px 28px;
+  display: flex; flex-direction: column;
+  gap: 0;
+}
+.sc-left-eyebrow {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gray400); margin-bottom: 14px;
+}
+.sc-left-h2 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 400; line-height: 1.15;
+  color: var(--black); margin-bottom: 14px;
+}
+.sc-left-h2 em { font-style: italic; color: var(--gray400); }
+.sc-left-desc {
+  font-size: 14px; font-weight: 300;
+  color: var(--gray600); line-height: 1.7; margin-bottom: 32px;
+}
+.sc-left-feats { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.sc-left-feat {
+  padding: 14px 16px;
+  background: var(--white);
+  border: 1px solid var(--gray200);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+.sc-left-feat:hover { border-color: var(--gray400); }
+.sc-left-feat-eyebrow { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray400); margin-bottom: 3px; }
+.sc-left-feat-title { font-size: 12.5px; font-weight: 600; color: var(--black); margin-bottom: 2px; }
+.sc-left-feat-savings { font-size: 11px; font-weight: 500; color: #1e5799; margin-bottom: 2px; }
+.sc-left-feat-desc { font-size: 11px; font-weight: 300; color: var(--gray600); line-height: 1.45; }
+.sc-left-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 24px;
+  font-size: 13px; font-weight: 500; color: var(--black);
+  border-bottom: 1px solid var(--gray200); padding-bottom: 2px;
+  text-decoration: none; transition: border-color 0.2s; width: fit-content;
+}
+.sc-left-cta:hover { border-color: var(--black); }
+
+/* ── TOP-RIGHT: blue mac card ── */
+.sc-mac-card {
+  grid-row: 1;
+  grid-column: 2;
+  background: linear-gradient(135deg, #1a4a7a 0%, #1e5ca0 20%, #2878c8 50%, #3b8fe0 72%, #0d2e5a 100%);
+  border-radius: 18px;
+  padding: 28px 0 0 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.sc-mac-card::before {
+  content: '';
+  position: absolute;
+  width: 70%; height: 75%;
+  background: radial-gradient(ellipse, rgba(130,190,255,0.3) 0%, transparent 65%);
+  top: -15%; left: -5%; pointer-events: none;
+}
+.sc-mac-card-tag {
+  position: absolute; top: 24px; left: 32px;
+  z-index: 3;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+}
+.sc-mac-card-badge {
+  position: absolute; top: 20px; right: 32px;
+  z-index: 3;
+  font-size: 11px; font-weight: 600;
+  color: #6EE7B7; background: rgba(100,220,130,0.12);
+  border: 1px solid rgba(100,220,130,0.28);
+  padding: 3px 11px; border-radius: 100px;
+}
+.sc-mac-card-text {
+  position: absolute; top: 56px; left: 32px;
+  z-index: 3; max-width: 260px;
+}
+.sc-mac-card-title {
+  font-family: var(--serif);
+  font-size: 22px; font-weight: 400; line-height: 1.2;
+  color: var(--white); margin-bottom: 8px;
+}
+.sc-mac-card-title em { font-style: italic; color: rgba(255,255,255,0.45); }
+.sc-mac-card-desc {
+  font-size: 12.5px; font-weight: 300;
+  color: rgba(255,255,255,0.5); line-height: 1.6;
+}
+
+/* Mac laptop frame */
+.sc-mac-frame-wrap {
+  position: relative; z-index: 2;
+  width: 62%;
+  margin-left: auto;
+  margin-right: -2px;
+  transform: perspective(1200px) rotateX(3deg) rotateY(-4deg);
+  transform-origin: bottom right;
+}
+.sc-mac-laptop {
+  background: #1c1c1e;
+  border-radius: 12px 12px 0 0;
+  border: 3px solid #888890;
+  border-bottom: none;
+  overflow: hidden;
+  box-shadow: -12px -8px 40px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+.sc-mac-bezel {
+  height: 26px; background: #1a1a1c;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.sc-mac-bezel::before {
+  content: '';
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 8px;
+  background:
+    radial-gradient(circle 3.5px at 4px 50%, #FF5F57 100%, transparent 100%),
+    radial-gradient(circle 3.5px at 19px 50%, #FFBD2E 100%, transparent 100%),
+    radial-gradient(circle 3.5px at 34px 50%, #28C840 100%, transparent 100%);
+}
+.sc-mac-notch {
+  width: 68px; height: 11px;
+  background: #111113; border-radius: 0 0 7px 7px;
+  border: 1.5px solid #2a2a2d; border-top: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.sc-mac-notch::after {
+  content: ''; width: 4px; height: 4px; border-radius: 50%; background: #2a2a2c;
+}
+.sc-mac-screen { background: #fff; height: 340px; overflow: hidden; }
+
+/* ── ChatGPT white UI ── */
+.gpt-ui { display: flex; height: 100%; font-family: var(--sans); }
+.gpt-sidebar {
+  width: 180px; background: #f7f7f7;
+  border-right: 1px solid #e8e8e8;
+  padding: 10px 8px;
+  display: flex; flex-direction: column;
+  flex-shrink: 0; overflow: hidden;
+}
+.gpt-logo {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: #111;
+  padding: 5px 8px; margin-bottom: 6px;
+}
+.gpt-new-chat {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px; border-radius: 7px;
+  font-size: 11.5px; font-weight: 500; color: #111;
+  background: #ebebeb; cursor: pointer; margin-bottom: 8px;
+}
+.gpt-nav-item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 8px; border-radius: 6px;
+  color: #555; font-size: 11.5px; cursor: pointer; margin-bottom: 1px;
+}
+.gpt-nav-item:hover { background: #efefef; }
+.gpt-history-label {
+  font-size: 9.5px; font-weight: 600; letter-spacing: 0.07em;
+  text-transform: uppercase; color: #aaa; padding: 7px 8px 3px;
+}
+.gpt-history-item {
+  padding: 5px 8px; border-radius: 5px;
+  font-size: 11px; color: #555; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.gpt-history-item.active, .gpt-history-item:hover { background: #ebebeb; color: #111; }
+.gpt-sidebar-footer { margin-top: auto; border-top: 1px solid #e8e8e8; padding-top: 7px; }
+.gpt-user-row {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 8px; border-radius: 6px; cursor: pointer;
+}
+.gpt-user-av {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #111; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; font-weight: 700; flex-shrink: 0;
+}
+.gpt-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.gpt-topbar {
+  padding: 8px 14px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center;
+}
+.gpt-model-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 600; color: #111;
+  padding: 3px 9px; border-radius: 6px; border: 1px solid #e4e4e4; cursor: pointer;
+}
+.gpt-messages { flex: 1; padding: 14px 18px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.gpt-msg-user { display: flex; justify-content: flex-end; }
+.gpt-msg-bubble {
+  background: #f0f0f0; border-radius: 12px 12px 3px 12px;
+  padding: 8px 13px; font-size: 11.5px; color: #111; line-height: 1.5; max-width: 78%;
+}
+.gpt-msg-ai { display: flex; gap: 8px; align-items: flex-start; }
+.gpt-msg-av {
+  width: 20px; height: 20px; border-radius: 50%; background: #111;
+  flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+}
+.gpt-msg-text { font-size: 11.5px; color: #111; line-height: 1.6; max-width: 86%; }
+.gpt-msg-text p { margin-bottom: 4px; }
+.gpt-msg-text ul { padding-left: 14px; margin-bottom: 4px; }
+.gpt-msg-text li { font-size: 11px; color: #444; margin-bottom: 2px; }
+.gpt-msg-text strong { font-weight: 600; }
+.gpt-typing { display: flex; align-items: center; gap: 4px; padding: 5px 0; }
+.gpt-typing span { width: 5px; height: 5px; border-radius: 50%; background: #bbb; animation: tdot 1.2s ease-in-out infinite; }
+.gpt-typing span:nth-child(2) { animation-delay: 0.2s; }
+.gpt-typing span:nth-child(3) { animation-delay: 0.4s; }
+.gpt-input-area { border-top: 1px solid #f0f0f0; padding: 8px 14px 6px; }
+.gpt-input-box {
+  display: flex; align-items: center; gap: 7px;
+  background: #f7f7f7; border: 1px solid #e0e0e0;
+  border-radius: 9px; padding: 7px 9px 7px 13px;
+}
+.gpt-input-placeholder { flex: 1; font-size: 11.5px; color: #aaa; }
+.gpt-input-icons { display: flex; align-items: center; gap: 5px; }
+.gpt-icon-btn {
+  width: 24px; height: 24px; border-radius: 5px;
+  background: #e8e8e8; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #888; font-size: 12px;
+}
+.gpt-send-btn {
+  width: 24px; height: 24px; border-radius: 5px;
+  background: #111; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer;
+}
+.gpt-disclaimer { font-size: 9px; color: #bbb; text-align: center; margin-top: 4px; }
+
+/* ── BOTTOM-RIGHT: wide flat card ── */
+.sc-bottom-card {
+  grid-row: 2;
+  grid-column: 2;
+  background: var(--gray50);
+  border: 1px solid var(--gray200);
+  border-radius: 18px;
+  padding: 32px 36px;
+  display: flex; flex-direction: column;
+  gap: 20px;
+}
+.sc-bottom-header {}
+.sc-bottom-title {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 400; color: var(--black);
+  margin-bottom: 4px;
+}
+.sc-bottom-subtitle {
+  font-size: 12.5px; font-weight: 300;
+  color: var(--gray600); line-height: 1.5;
+}
+.sc-bottom-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.sc-bottom-stats {
+  display: flex; gap: 32px; flex: 1;
+}
+.sc-bstat {}
+.sc-bstat-num {
+  font-family: var(--serif);
+  font-size: 36px; font-weight: 400;
+  color: var(--black); line-height: 1; margin-bottom: 4px;
+}
+.sc-bstat-label { font-size: 11.5px; color: var(--gray600); line-height: 1.4; }
+.sc-bstat-divider {
+  width: 1px; background: var(--gray200); align-self: stretch;
+}
+.sc-bottom-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--black); color: var(--white);
+  padding: 12px 22px; border-radius: 9px;
+  font-size: 13px; font-weight: 600;
+  text-decoration: none; flex-shrink: 0;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.sc-bottom-cta:hover { background: var(--gray800); }
+.sc-bstat {}
+.sc-bstat-num {
+  font-family: var(--serif);
+  font-size: 36px; font-weight: 400;
+  color: var(--black); line-height: 1; margin-bottom: 4px;
+}
+.sc-bstat-label { font-size: 11.5px; color: var(--gray600); line-height: 1.4; }
+.sc-bstat-divider {
+  width: 1px; background: rgba(255,255,255,0.1); align-self: stretch;
+}
+.sc-bottom-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); color: var(--black);
+  padding: 12px 22px; border-radius: 9px;
+  font-size: 13px; font-weight: 600;
+  text-decoration: none; flex-shrink: 0;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.sc-bottom-cta:hover { background: #e8e8e8; }
+
+/* sidebar */
+.mac-sidebar {
+  background: #1C1C1E;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  padding: 16px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+  overflow: hidden;
+}
+.mac-sidebar-logo {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; margin-bottom: 12px;
+}
+.mac-sidebar-logo-dot {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: linear-gradient(135deg, #2878c8, #1a4a7a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #fff;
+}
+.mac-sidebar-logo-text { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.mac-sidebar-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px; border-radius: 7px;
+  font-size: 12px; color: rgba(255,255,255,0.45); cursor: pointer;
+  transition: all 0.15s;
+}
+.mac-sidebar-item.active { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
+.mac-sidebar-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); }
+.mac-sidebar-section {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.2);
+  padding: 14px 10px 6px;
+}
+.mac-sidebar-chat-item {
+  padding: 6px 10px; border-radius: 6px;
+  font-size: 11px; color: rgba(255,255,255,0.35);
+  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mac-sidebar-chat-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6); }
+/* chat area */
+.mac-chat {
+  background: #111113;
+  display: flex; flex-direction: column;
+}
+.mac-chat-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75);
+  display: flex; align-items: center; gap: 8px;
+}
+.mac-chat-messages {
+  flex: 1; padding: 20px; overflow: hidden;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.mac-msg { display: flex; gap: 10px; align-items: flex-start; }
+.mac-msg.user { flex-direction: row-reverse; }
+.mac-av {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 600;
+}
+.mac-av.ai { background: linear-gradient(135deg, #2878c8, #1a4a7a); color: #fff; }
+.mac-av.user { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); }
+.mac-bubble {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 12px; color: rgba(255,255,255,0.75);
+  line-height: 1.55; max-width: 75%;
+}
+.mac-bubble.user { background: linear-gradient(135deg, #2060b0, #1a4a7a); border-color: transparent; color: #fff; }
+.mac-bubble .highlight { background: rgba(100,200,100,0.15); border-radius: 3px; padding: 1px 4px; color: #6EE7B7; font-size: 11px; }
+.mac-thinking {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  padding: 0 4px;
+}
+.mac-thinking-dots { display: flex; gap: 4px; }
+.mac-thinking-dots span {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  animation: tdot 1.2s ease-in-out infinite;
+}
+.mac-thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+.mac-thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tdot { 0%,60%,100%{opacity:0.25} 30%{opacity:1} }
+.mac-input-bar {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; gap: 10px; align-items: center;
+}
+.mac-input-field {
+  flex: 1; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+  padding: 9px 14px; font-size: 12px; color: rgba(255,255,255,0.4);
+  font-family: var(--sans);
+}
+.mac-send-btn {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, #2878c8, #1a4a7a);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px; cursor: pointer; flex-shrink: 0;
+}
+
+
+/* light blob top-right */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  width: 60%; height: 70%;
+  background: radial-gradient(ellipse, rgba(120,180,255,0.35) 0%, transparent 65%);
+  top: -15%; right: -10%;
+  pointer-events: none;
+}
+/* dark blob bottom-left */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  width: 50%; height: 60%;
+  background: radial-gradient(ellipse, rgba(10,30,70,0.5) 0%, transparent 65%);
+  bottom: -10%; left: -5%;
+  pointer-events: none;
+}
+
+/* ─── NAV inside hero ─── */
+.hero-nav {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32px 48px 0;
+}
+.nav-logo {
+  font-weight: 700; font-size: 18px;
+  letter-spacing: 0.08em; color: var(--white);
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 14px; color: rgba(255,255,255,0.75);
+  font-weight: 400; transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nbtn {
+  font-size: 13.5px; font-weight: 500; padding: 9px 20px;
+  border-radius: 8px; cursor: pointer; font-family: var(--sans);
+  transition: all 0.15s;
+}
+.nbtn-ghost {
+  background: transparent; color: rgba(255,255,255,0.8);
+  border: none;
+}
+.nbtn-ghost:hover { color: var(--white); }
+.nbtn-outline {
+  background: transparent; color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+.nbtn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+.nbtn-solid {
+  background: var(--black); color: var(--white);
+  border: 1.5px solid var(--black);
+}
+.nbtn-solid:hover { background: #2a2a28; }
+
+/* ─── HERO CONTENT ─── */
+.hero-content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 56px 40px 0;
+  position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 36px;
+}
+.eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: #7DD3FC; }
+
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 86px);
+  font-weight: 400; line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 22px;
+  max-width: 820px;
+}
+.hero-h1 em { font-style: italic; color: rgba(255,255,255,0.55); }
+
+.hero-sub {
+  font-size: 18px; font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.65; max-width: 560px;
+  margin: 0 auto 48px;
+}
+
+/* ─── HERO INPUT (like Instantly) ─── */
+.hero-input-wrap {
+  width: 100%; max-width: 600px;
+  background: rgba(255,255,255,0.97);
+  border-radius: 14px;
+  padding: 14px 14px 14px 22px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+}
+.hero-domain-input {
+  flex: 1; border: none; outline: none;
+  font-family: var(--sans); font-size: 14px;
+  color: var(--black); background: transparent;
+  min-width: 0; line-height: 1.5;
+}
+.hero-domain-input::placeholder { color: var(--gray400); }
+.hero-send {
+  width: 40px; height: 40px; border-radius: 9px;
+  background: var(--black); border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; transition: background 0.15s;
+  color: var(--white); font-size: 16px;
+}
+.hero-send:hover { background: #333; }
+
+.hero-pills {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  margin-bottom: 72px;
+}
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 7px 16px; border-radius: 100px;
+  cursor: pointer; transition: all 0.15s;
+}
+.hero-pill:hover { background: rgba(255,255,255,0.18); color: var(--white); }
+.pill-icon { font-size: 14px; opacity: 0.8; }
+
+/* ─── LOGOS inside hero (bottom) ─── */
+.hero-logos {
+  position: relative; z-index: 2;
+  padding: 32px 56px 48px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.logos-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  text-align: center; margin-bottom: 24px;
+}
+.logos-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 48px; flex-wrap: wrap;
+}
+.logo-name {
+  font-size: 14px; font-weight: 600; letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.2s;
+}
+.logo-name:hover { color: rgba(255,255,255,0.65); }
+
+/* ─── BELOW HERO ─── */
+.sec { padding: 96px 56px; }
+.mw { max-width: 1120px; margin: 0 auto; }
+.slbl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray400); margin-bottom: 14px; }
+.sh2 { font-family: var(--serif); font-size: clamp(30px, 4.5vw, 50px); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 18px; color: var(--black); }
+.sh2 em { font-style: italic; color: var(--gray400); }
+.sp { font-size: 15.5px; font-weight: 300; color: var(--gray600); line-height: 1.75; max-width: 460px; }
+
+/* stats strip */
+.stats-strip { background: var(--gray50); border-top: 1px solid var(--gray200); border-bottom: 1px solid var(--gray200); }
+.stats-inner { display: grid; grid-template-columns: repeat(4,1fr); max-width: 1120px; margin: 0 auto; }
+.s-item { padding: 40px 28px; text-align: center; border-right: 1px solid var(--gray200); }
+.s-item:last-child { border-right: none; }
+.s-num { font-family: var(--serif); font-size: 48px; font-weight: 400; color: var(--black); line-height: 1; margin-bottom: 6px; }
+.s-lbl { font-size: 12px; color: var(--gray600); line-height: 1.45; }
+
+/* features */
+.feat-sec { background: var(--white); }
+.feat-top { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; margin-bottom: 56px; }
+.feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--gray200); border: 1px solid var(--gray200); border-radius: 12px; overflow: hidden; }
+.f-card { background: var(--white); padding: 32px 28px; transition: background 0.2s; border-right: 1px solid var(--gray200); }
+.f-card:hover { background: var(--white); }
+.f-ico { width: 34px; height: 34px; background: var(--white); border: 1px solid var(--gray200); border-radius: 7px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; font-size: 15px; color: var(--gray600); }
+.f-name { font-size: 14.5px; font-weight: 600; margin-bottom: 10px; color: var(--black); }
+.f-desc { font-size: 13px; font-weight: 300; color: var(--gray600); line-height: 1.65; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+.tag { font-size: 10.5px; font-weight: 500; padding: 3px 10px; border-radius: 100px; background: var(--white); border: 1px solid var(--gray200); color: var(--gray600); }
+
+/* testimonials */
+.test-sec { background: var(--gray50); }
+.test-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 52px; }
+.tcard { background: var(--gray50); border: 1px solid var(--gray200); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; transition: border-color 0.2s; }
+.tcard:hover { border-color: var(--gray400); }
+.tcard.feat {
+  background: var(--white);
+  border: 1px solid var(--gray200);
+  border-color: #1e5799; grid-column: span 2;
+}
+.tcard.feat .tq { color: var(--black); font-size: 18px; }
+.tcard.feat .tname { color: var(--black); }
+.tcard.feat .trole { color: var(--gray600); }
+.tcard.feat .tav { background: var(--gray100); border-color: var(--gray200); color: var(--gray600); }
+.kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 24px; padding: 18px; background: rgba(255,255,255,0.08); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+.kn { font-family: var(--serif); font-size: 26px; color: var(--white); line-height: 1; margin-bottom: 4px; }
+.kl { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.4; }
+.tq { font-family: var(--serif); font-size: 14.5px; font-weight: 400; color: var(--black); line-height: 1.75; margin-bottom: 24px; flex: 1; }
+.tauth { display: flex; align-items: center; gap: 10px; }
+.tav { width: 34px; height: 34px; border-radius: 50%; background: var(--gray100); border: 1px solid var(--gray200); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--gray600); flex-shrink: 0; }
+.tname { font-size: 13px; font-weight: 600; color: var(--black); }
+.trole { font-size: 11.5px; color: var(--gray600); }
+
+/* process */
+.proc-sec { background: var(--gray50); }
+.proc-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 52px; }
+.pstep { background: var(--white); border: 1px solid var(--gray200); border-radius: 10px; padding: 26px 22px; transition: border-color 0.2s; }
+.pstep:hover { border-color: var(--gray400); }
+.pn { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--gray400); margin-bottom: 14px; }
+.pt { font-size: 14.5px; font-weight: 600; margin-bottom: 9px; color: var(--black); }
+.pd { font-size: 13px; font-weight: 300; color: var(--gray600); line-height: 1.6; }
+
+/* about */
+.about-sec { background: var(--white); }
+.about-in { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: center; }
+.acard { background: var(--gray50); border: 1px solid var(--gray200); border-radius: 14px; overflow: hidden; }
+.acard-top {
+  background: linear-gradient(135deg, #1a4a7a 0%, #1e5799 40%, #0d2e5a 100%);
+  height: 240px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 64px; color: rgba(255,255,255,0.15);
+  position: relative; overflow: hidden;
+}
+.acard-top::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 40% 50%, rgba(100,180,255,0.18), transparent 60%); }
+.acard-bot { padding: 20px; border-top: 1px solid var(--gray200); }
+.ast { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.adot { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; animation: blink 2.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.an { font-size: 14px; font-weight: 600; color: var(--black); margin-bottom: 2px; }
+.ar { font-size: 12px; color: var(--gray600); }
+.aname { font-family: var(--serif); font-size: clamp(32px, 3.5vw, 48px); font-weight: 400; line-height: 1.1; margin-bottom: 8px; color: var(--black); }
+.atitle { font-size: 12px; font-weight: 500; color: #1e5799; letter-spacing: 0.04em; margin-bottom: 24px; }
+.abio { font-size: 15px; font-weight: 300; color: var(--gray600); line-height: 1.8; margin-bottom: 32px; }
+.skills { border-top: 1px solid var(--gray100); }
+.skrow { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--gray100); }
+.skname { font-size: 13px; color: var(--gray600); }
+.skbar { width: 88px; height: 2px; background: var(--gray200); border-radius: 2px; overflow: hidden; }
+.skfill { height: 100%; background: #1e5799; border-radius: 2px; }
+
+.cta-canvas {
+  background: var(--white);
+  padding: 0 56px 48px;
+}
+
+/* CTA */
+.cta-sec {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #1a4a7a 0%, #1e5799 25%, #2878c8 55%, #0d2e5a 100%);
+  text-align: center; padding: 112px 40px;
+  border-radius: 20px;
+}
+.cta-sec::before {
+  content: ''; position: absolute;
+  width: 60%; height: 80%;
+  background: radial-gradient(ellipse, rgba(120,180,255,0.25) 0%, transparent 65%);
+  top: -20%; right: -5%; pointer-events: none;
+}
+.cta-sec::after {
+  content: ''; position: absolute;
+  width: 40%; height: 60%;
+  background: radial-gradient(ellipse, rgba(10,30,70,0.4) 0%, transparent 65%);
+  bottom: -10%; left: 0%; pointer-events: none;
+}
+.cta-slbl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; position: relative; z-index: 2; }
+.cta-h2 { font-family: var(--serif); font-size: clamp(34px, 5vw, 58px); font-weight: 400; line-height: 1.1; color: var(--white); margin-bottom: 16px; position: relative; z-index: 2; }
+.cta-h2 em { font-style: italic; color: rgba(255,255,255,0.4); }
+.cta-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.5); margin-bottom: 40px; position: relative; z-index: 2; }
+.cta-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 2; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; transition: all 0.15s; cursor: pointer; font-family: var(--sans); }
+.btn-wp { background: var(--white); color: var(--black); border: 1px solid var(--white); }
+.btn-wp:hover { background: #e8e8e8; }
+.btn-wg { background: transparent; color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.2); }
+.btn-wg:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+.cta-contact { display: flex; gap: 32px; justify-content: center; margin-top: 48px; flex-wrap: wrap; position: relative; z-index: 2; }
+.cc-i { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: rgba(255,255,255,0.35); transition: color 0.15s; }
+.cc-i:hover { color: rgba(255,255,255,0.7); }
+
+/* footer */
+footer { background: var(--gray50); border-top: 1px solid var(--gray200); padding: 52px 56px 32px; }
+.ft { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+.flogo { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 10px; color: var(--black); }
+.ftag { font-size: 12.5px; color: var(--gray600); line-height: 1.6; max-width: 200px; }
+.fcol-t { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray400); margin-bottom: 14px; }
+.flinks { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.flinks a { font-size: 13px; color: var(--gray600); transition: color 0.15s; }
+.flinks a:hover { color: var(--black); }
+.fb { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; border-top: 1px solid var(--gray200); font-size: 11.5px; color: var(--gray400); flex-wrap: wrap; gap: 12px; }
+.flegal { display: flex; gap: 20px; }
+.flegal a { color: var(--gray400); transition: color 0.15s; }
+.flegal a:hover { color: var(--gray600); }
+
+.sc-agent-bubble {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  border-radius: 100px;
+  padding: 5px 10px 5px 8px;
+  font-size: 10.5px; font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  white-space: nowrap;
+  animation: sabFloat 3s ease-in-out infinite;
+}
+.sc-agent-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #22c55e;
+  animation: blink 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes sabFloat {
+  0%,100% { transform: translateY(0px); opacity: 0.85; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ── FLUID RESPONSIVE — no hard breakpoints ── */
+
+/* Hero */
+.hero-canvas { padding: clamp(10px,3vw,40px) clamp(10px,5vw,80px) clamp(36px,6vw,80px); }
+.hero-section { border-radius: clamp(14px,2vw,20px); min-height: clamp(520px,62vh,900px); }
+.hero-nav { padding: clamp(16px,2vw,28px) clamp(16px,3vw,40px) 0; }
+.nav-links { display: none; }
+@container style(min-width: 700px) { .nav-links { display: flex; } }
+.hero-content { padding: clamp(28px,4vw,60px) clamp(16px,4vw,72px) 0; }
+.hero-h1 { font-size: clamp(28px,7vw,72px); }
+.hero-sub { font-size: clamp(13px,1.6vw,17px); margin-bottom: clamp(24px,3vw,40px); }
+.hero-eyebrow { font-size: clamp(10px,1.2vw,13px); margin-bottom: clamp(16px,2vw,28px); }
+.hero-input-wrap { max-width: min(600px,90vw); }
+.hero-pills { gap: clamp(6px,1vw,10px); margin-bottom: clamp(40px,6vw,72px); flex-wrap: wrap; justify-content: center; }
+.hero-pill { font-size: clamp(11px,1.2vw,13px); padding: clamp(5px,0.7vw,7px) clamp(10px,1.4vw,16px); }
+.hero-logos { padding: clamp(16px,2vw,24px) clamp(16px,3vw,32px) clamp(24px,3vw,40px); }
+.logos-row { gap: clamp(12px,2vw,24px); flex-wrap: wrap; justify-content: center; }
+.logo-name { font-size: clamp(11px,1.2vw,14px); }
+
+/* Nav buttons hide on small screens */
+@media (max-width: 640px) {
+  .nav-links, .nbtn-ghost, .nbtn-outline { display: none; }
+}
+@media (max-width: 680px) {
+  .sc-hide-mobile { display: none !important; }
+}
+
+/* Showcase */
+.showcase-sec { padding: clamp(24px,4vw,48px) clamp(14px,5vw,72px) clamp(48px,7vw,96px); }
+.sc-bento { grid-template-columns: clamp(240px,28vw,300px) 1fr; }
+@media (max-width: 680px) {
+  .sc-bento { grid-template-columns: 1fr; }
+  .sc-left-card { grid-row: auto; grid-column: auto; }
+  .sc-mac-card { grid-row: auto; grid-column: auto; min-height: 340px; }
+  .sc-mac-frame-wrap { width: 58%; transform: perspective(900px) rotateX(8deg) rotateY(-6deg); margin-left: auto; margin-right: -8px; align-self: flex-end; transform-origin: bottom right; }
+  .sc-mac-screen { height: 260px; }
+  .gpt-sidebar { display: none; }
+  .sc-mac-card-text { top: 48px; left: 18px; max-width: 160px; }
+  .sc-bottom-card { grid-row: auto; grid-column: auto; }
+  .sc-bottom-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .sc-bottom-stats { flex-wrap: wrap; gap: 16px; }
+  .sc-bstat-divider { display: none; }
+  .sc-hide-mobile { display: none !important; }
+}
+
+/* Agent section */
+@media (max-width: 720px) {
+  #ag1 { grid-row: auto !important; }
+  .agent-section-grid { grid-template-columns: 1fr !important; }
+  #ag1 { grid-row: auto !important; }
+  .agent-bottom-right { max-width: 480px; margin: 0 auto; width: 100%; }
+}
+
+/* Stats strip */
+.stats-inner { grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); }
+.s-item { border-right: none; border-bottom: 1px solid var(--gray200); }
+.s-num { font-size: clamp(28px,5vw,48px); }
+
+/* Services */
+.feat-top { grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: clamp(16px,3vw,48px); }
+.feat-grid { grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
+
+/* Testimonials */
+.test-grid { grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); }
+.tcard.feat { grid-column: span 1; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(100px,1fr)); }
+.kn { font-size: clamp(20px,3vw,28px); }
+
+/* Process */
+.proc-steps { grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: clamp(8px,1.5vw,14px); }
+
+/* Footer */
+.ft { grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: clamp(20px,3vw,40px); }
+.fb { flex-wrap: wrap; gap: clamp(10px,2vw,16px); }
+footer { padding: clamp(32px,4vw,52px) clamp(16px,4vw,56px) clamp(20px,3vw,32px); }
+.sh2 { font-size: clamp(24px,4.5vw,50px); }
+
+/* CTA */
+.cta-canvas { padding: 0 clamp(14px,5vw,56px) clamp(28px,4vw,48px); }
+.cta-sec { border-radius: clamp(14px,2vw,20px); padding: clamp(56px,8vw,112px) clamp(20px,4vw,40px); }
+.cta-h2 { font-size: clamp(26px,5vw,58px); }
+.cta-sub { font-size: clamp(13px,1.5vw,16px); }
+.cta-btns { flex-wrap: wrap; justify-content: center; }
+@media (max-width: 480px) {
+  .cta-btns .btn { width: 100%; max-width: 320px; justify-content: center; }
+  .cta-contact { flex-direction: column; align-items: center; gap: 12px; }
+}
+
+/* Funnel waterfall columns hide on small screens */
+@media (max-width: 900px) {
+  #fall-left, #fall-right { display: none !important; }
+  .funnel-center { padding: 0 clamp(16px,4vw,40px) !important; }
+}
+
+/* Modal responsive */
+@media (max-width: 700px) {
+  #apcwModal .modal-inner-flex { flex-direction: column !important; }
+  #modalPdf { flex: none !important; height: 60vh; }
+  #modalCalendly { flex: none !important; }
+}
+
+/* Section padding fluid */
+.sec { padding: clamp(48px,7vw,96px) clamp(16px,4vw,56px); }
+</style>
+</head>
+<body>
+
+<!-- ── HERO (floating rectangle) ── -->
+<div class="hero-canvas">
+<section class="hero-section">
+
+  <!-- NAV -->
+  <nav class="hero-nav">
+    <a href="#" class="nav-logo">APCW</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="/cdn-cgi/l/email-protection#60011020011003174e0515" class="nbtn nbtn-ghost">Contact</a>
+      <a href="https://cal.com/ahmet-pehlivan/30min" class="nbtn nbtn-outline" target="_blank">Get Started</a>
+      <a href="https://cal.com/ahmet-pehlivan/30min" class="nbtn nbtn-solid" target="_blank">Book a Call</a>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Frankfurt &nbsp;·&nbsp; Delaware, US
+    </div>
+
+    <h1 class="hero-h1">
+      You don't need more people.<br><em>You need better AI.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Every hire adds cost, complexity and risk. AI Agents work 24/7, never quit, and cost a fraction. APCW finds the operations where your team is doing what AI should be doing — and fixes it.
+    </p>
+
+    <!-- INPUT like Instantly -->
+    <div class="hero-input-wrap">
+      <input type="text" id="domainInput" placeholder="Enter your company domain (e.g. Google.com)" autocomplete="off" style="flex:1;border:none;outline:none;font-family:inherit;font-size:14px;color:var(--black);background:transparent;min-width:0;" />
+      <button class="hero-send" onclick="handleDomainSubmit()">↑</button>
+    </div>
+
+    <!-- QUICK PILLS -->
+    <div class="hero-pills">
+      <div class="hero-pill"><span class="pill-icon">◈</span> AI Readiness Assessment</div>
+      <div class="hero-pill"><span class="pill-icon">⚙</span> Process Automation</div>
+      <div class="hero-pill"><span class="pill-icon">◎</span> Executive Workshop</div>
+    </div>
+  </div>
+
+  <!-- LOGOS bottom of hero -->
+  <div class="hero-logos">
+    <div class="logos-label">Trusted by leading companies</div>
+    <div class="logos-row">
+      <span class="logo-name">ACVmed</span>
+      <span class="logo-name">Clearstone</span>
+      <span class="logo-name">Frankfurt Hub</span>
+      <span class="logo-name">Industrie 4.0</span>
+      <span class="logo-name">Enterprise Partner</span>
+      <span class="logo-name">Digital First</span>
+    </div>
+
+  </div>
+
+</section>
+</div>
+
+<!-- ── STATS STRIP ── -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="s-item"><div class="s-num">–95%</div><div class="s-lbl">Time on<br>contract creation</div></div>
+    <div class="s-item"><div class="s-num">–80%</div><div class="s-lbl">Front-office<br>operating costs</div></div>
+    <div class="s-item"><div class="s-num">+12%</div><div class="s-lbl">Absolute<br>EBITDA growth</div></div>
+    <div class="s-item"><div class="s-num">5★</div><div class="s-lbl">Client ratings<br>Verified</div></div>
+  </div>
+</div>
+
+<!-- ── SHOWCASE ── -->
+<section class="showcase-sec">
+  <div class="showcase-wrap">
+    <div class="sc-bento">
+
+      <!-- LEFT tall card -->
+      <div class="sc-left-card">
+        <div class="sc-left-eyebrow">Built by APCW</div>
+        <h2 class="sc-left-h2">We build the AI.<br><em>You run the company.</em></h2>
+        <p class="sc-left-desc">Custom AI systems embedded inside your business — not generic tools bolted on top.</p>
+        <div class="sc-left-feats">
+          <div class="sc-left-feat">
+            <div class="sc-left-feat-title">⚡ Contract Automation</div>
+            <div class="sc-left-feat-desc">95% reduction in time-to-draft via HR + CRM integration.</div>
+          </div>
+          <div class="sc-left-feat">
+            <div class="sc-left-feat-title">◈ Process Intelligence</div>
+            <div class="sc-left-feat-desc">AI that maps and automates end-to-end workflows.</div>
+          </div>
+          <div class="sc-left-feat">
+            <div class="sc-left-feat-title">⊞ Matrix Analysis</div>
+            <div class="sc-left-feat-desc">Compare dozens of documents. Flags risks instantly.</div>
+          </div>
+          <div class="sc-left-feat">
+            <div class="sc-left-feat-title">◎ Always Improving</div>
+            <div class="sc-left-feat-desc">Deployed, monitored and optimised continuously.</div>
+          </div>
+        </div>
+        <a href="https://cal.com/ahmet-pehlivan/30min" class="sc-left-cta" target="_blank">Book a call →</a>
+      </div>
+
+      <!-- TOP-RIGHT: blue mac card -->
+      <div class="sc-mac-card">
+        <div class="sc-mac-card-tag">APCW Intelligence</div>
+        <div class="sc-mac-card-badge">● Live</div>
+        <div class="sc-mac-card-text">
+          <div class="sc-mac-card-title">Your AI,<br><em>built to last.</em></div>
+          <div class="sc-mac-card-desc">A custom AI assistant trained on your processes, deployed in your infrastructure.</div>
+        </div>
+        <div class="sc-mac-frame-wrap">
+          <div class="sc-mac-laptop">
+            <div class="sc-mac-bezel">
+              <div class="sc-mac-notch"></div>
+            </div>
+            <div class="sc-mac-screen">
+              <div class="gpt-ui">
+                <div class="gpt-sidebar">
+                  <div class="gpt-logo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+                    APCW AI
+                  </div>
+                  <div class="gpt-new-chat">+ New Chat</div>
+                  <div class="gpt-nav-item">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke-linecap="round"/></svg>
+                    Chats suchen
+                  </div>
+                  <div class="gpt-nav-item">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    Apps
+                  </div>
+                  <div class="gpt-nav-item">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/></svg>
+                    Deep Research
+                  </div>
+                  <div class="gpt-nav-item">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Gesundheit
+                  </div>
+                  <div class="gpt-history-label">Heute</div>
+                  <div class="gpt-history-item active">Vertragsautomation…</div>
+                  <div class="gpt-history-item">Prozessanalyse Q3</div>
+                  <div class="gpt-history-item">NDA für Clearstone</div>
+                  <div class="gpt-history-label">Gestern</div>
+                  <div class="gpt-history-item">Onboarding KI Setup</div>
+                  <div class="gpt-history-item">Revenue Analyse</div>
+                  <div class="gpt-sidebar-footer">
+                    <div class="gpt-user-row">
+                      <div class="gpt-user-av">AP</div>
+                      <span style="font-size:11px;color:#333;font-weight:500">Anmelden</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="gpt-main">
+                  <div class="gpt-topbar">
+                    <div class="gpt-model-pill">APCW Intelligence <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+                  </div>
+                  <div class="gpt-messages">
+                    <div class="gpt-msg-user">
+                      <div class="gpt-msg-bubble">Analysiere unsere Arbeitsverträge und reduziere die Zeit bis zur Unterzeichnung.</div>
+                    </div>
+                    <div class="gpt-msg-ai">
+                      <div class="gpt-msg-av"><svg width="10" height="10" viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div>
+                      <div class="gpt-msg-text">
+                        <p>Ich habe <strong>14 variable Felder</strong> in 6 Klauseln identifiziert:</p>
+                        <ul>
+                          <li>Parteidaten aus dem CRM</li>
+                          <li>Rolle &amp; Gehalt aus HR-System</li>
+                          <li>Startdatum &amp; Arbeitsort</li>
+                        </ul>
+                        <p>Zeit: <strong>unter 2 Minuten</strong> statt 4 Stunden.</p>
+                      </div>
+                    </div>
+                    <div class="gpt-msg-user">
+                      <div class="gpt-msg-bubble">Markiere auch Klauseln, die nicht dem deutschen Arbeitsrecht entsprechen.</div>
+                    </div>
+                    <div class="gpt-msg-ai">
+                      <div class="gpt-msg-av"><svg width="10" height="10" viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div>
+                      <div class="gpt-msg-text"><div class="gpt-typing"><span></span><span></span><span></span></div></div>
+                    </div>
+                  </div>
+                  <div class="gpt-input-area">
+                    <div class="gpt-input-box">
+                      <span class="gpt-input-placeholder">Stelle APCW Intelligence eine Frage</span>
+                      <div class="gpt-input-icons">
+                        <div class="gpt-icon-btn">+</div>
+                        <div class="gpt-send-btn">↑</div>
+                      </div>
+                    </div>
+                    <div class="gpt-disclaimer">APCW AI kann Fehler machen. Überprüfe wichtige Informationen.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM-RIGHT: wide dark stats card -->
+      <div class="sc-bottom-card">
+        <div class="sc-bottom-header">
+          <div class="sc-bottom-title">Measured results. Real companies.</div>
+          <div class="sc-bottom-subtitle">Every number below comes from a live APCW client engagement — not projections.</div>
+        </div>
+        <div class="sc-bottom-row">
+          <div class="sc-bottom-stats">
+            <div class="sc-bstat">
+              <div class="sc-bstat-num">–95%</div>
+              <div class="sc-bstat-label">Contract<br>creation time</div>
+            </div>
+            <div class="sc-bstat-divider"></div>
+            <div class="sc-bstat">
+              <div class="sc-bstat-num">–80%</div>
+              <div class="sc-bstat-label">Front-office<br>operating costs</div>
+            </div>
+            <div class="sc-bstat-divider"></div>
+            <div class="sc-bstat">
+              <div class="sc-bstat-num">+12%</div>
+              <div class="sc-bstat-label">Absolute<br>EBITDA growth</div>
+            </div>
+            <div class="sc-bstat-divider"></div>
+            <div class="sc-bstat">
+              <div class="sc-bstat-num">5★</div>
+              <div class="sc-bstat-label">Verified client<br>ratings</div>
+            </div>
+          </div>
+          <a href="https://cal.com/ahmet-pehlivan/30min" class="sc-bottom-cta" target="_blank">Book a Call →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PLATFORM DASHBOARD ── -->
+<section style="background:var(--gray50);padding:clamp(48px,6vw,80px) clamp(20px,5vw,80px);overflow:hidden;">
+<div style="max-width:1120px;margin:0 auto;">
+
+  <div style="margin-bottom:40px;max-width:560px;">
+    <div style="font-size:10.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray400);margin-bottom:12px;">The Platform</div>
+    <h2 style="font-family:var(--serif);font-size:clamp(26px,3.5vw,44px);font-weight:400;line-height:1.12;color:var(--black);margin-bottom:12px;">Build AI Agents that<br><em style="color:var(--gray400);font-style:italic;">run your business.</em></h2>
+    <p style="font-size:14px;font-weight:300;color:var(--gray600);line-height:1.75;">One platform. Deploy, monitor and manage all your AI Agents — built on your infrastructure, fully under your control.</p>
+  </div>
+
+  <div id="dash-outer" style="position:relative;width:100%;">
+    <div id="dash-wrap" style="transform:perspective(1400px) rotateX(26deg) scale(0.9);transform-origin:top center;will-change:transform;border-radius:16px;overflow:hidden;border:1px solid var(--gray200);box-shadow:0 32px 80px rgba(0,0,0,0.1);">
+
+      <!-- Dashboard -->
+      <div style="background:var(--gray50);display:flex;height:560px;">
+
+        <!-- Sidebar -->
+        <div style="width:196px;flex-shrink:0;background:#fff;border-right:1px solid var(--gray200);display:flex;flex-direction:column;padding:0;">
+          <div style="padding:16px 18px 14px;border-bottom:1px solid var(--gray100);">
+            <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;color:var(--black);">APCW</div>
+            <div style="font-size:10px;color:var(--gray400);margin-top:1px;">Agent Platform</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1px;padding:10px 8px;flex:1;">
+            <div style="padding:7px 10px;border-radius:7px;font-size:12px;color:var(--gray600);display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview
+            </div>
+            <div style="padding:7px 10px;border-radius:7px;font-size:12px;color:#1a4a7a;background:#e8f0fa;font-weight:600;display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a4a7a" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>AI Agents
+            </div>
+            <div style="padding:7px 10px;border-radius:7px;font-size:12px;color:var(--gray600);display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>Workflows
+            </div>
+            <div style="padding:7px 10px;border-radius:7px;font-size:12px;color:var(--gray600);display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Activity Log
+            </div>
+            <div style="padding:7px 10px;border-radius:7px;font-size:12px;color:var(--gray600);display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics
+            </div>
+          </div>
+          <div style="padding:10px 8px;border-top:1px solid var(--gray100);">
+            <div style="padding:7px 10px;border-radius:7px;font-size:12px;color:var(--gray600);display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Settings
+            </div>
+          </div>
+        </div>
+
+        <!-- Main -->
+        <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
+          <!-- Topbar -->
+          <div style="padding:12px 20px;border-bottom:1px solid var(--gray200);display:flex;align-items:center;justify-content:space-between;background:#fff;">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--black);">AI Agents</div>
+              <div style="display:flex;align-items:center;gap:5px;margin-top:1px;">
+                <div style="width:5px;height:5px;border-radius:50%;background:#22c55e;"></div>
+                <span style="font-size:10px;color:var(--gray400);">4 active · all systems operational</span>
+              </div>
+            </div>
+            <div style="background:#1a4a7a;color:#fff;font-size:11px;font-weight:600;padding:6px 14px;border-radius:7px;">+ New Agent</div>
+          </div>
+
+          <!-- Cards -->
+          <div style="padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;overflow:hidden;">
+
+            <div style="background:#fff;border:1px solid var(--gray200);border-radius:10px;padding:14px;border-top:3px solid #2878c8;position:relative;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div><div style="font-size:11px;font-weight:600;color:var(--black);">Contract Agent</div><div style="font-size:9px;color:var(--gray400);">Legal &amp; Compliance</div></div>
+                <div style="background:#f0fdf4;color:#15803d;font-size:9px;font-weight:600;padding:2px 7px;border-radius:100px;border:1px solid #bbf7d0;">Active</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div style="background:var(--gray50);border-radius:6px;padding:8px;border:1px solid var(--gray100);">
+                  <div style="font-size:18px;font-weight:600;color:var(--black);font-family:Georgia,serif;" id="dc1">0</div>
+                  <div style="font-size:8px;color:var(--gray400);">Contracts today</div>
+                </div>
+                <div style="background:var(--gray50);border-radius:6px;padding:8px;border:1px solid var(--gray100);">
+                  <div style="font-size:18px;font-weight:600;color:#1a4a7a;font-family:Georgia,serif;">–95%</div>
+                  <div style="font-size:8px;color:var(--gray400);">Time saved</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid var(--gray200);border-radius:10px;padding:14px;border-top:3px solid #2878c8;position:relative;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div><div style="font-size:11px;font-weight:600;color:var(--black);">Support Agent</div><div style="font-size:9px;color:var(--gray400);">Customer Ops</div></div>
+                <div style="background:#f0fdf4;color:#15803d;font-size:9px;font-weight:600;padding:2px 7px;border-radius:100px;border:1px solid #bbf7d0;">Active</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div style="background:var(--gray50);border-radius:6px;padding:8px;border:1px solid var(--gray100);">
+                  <div style="font-size:18px;font-weight:600;color:var(--black);font-family:Georgia,serif;" id="dc2">0</div>
+                  <div style="font-size:8px;color:var(--gray400);">Resolved today</div>
+                </div>
+                <div style="background:var(--gray50);border-radius:6px;padding:8px;border:1px solid var(--gray100);">
+                  <div style="font-size:18px;font-weight:600;color:#1a4a7a;font-family:Georgia,serif;">4s</div>
+                  <div style="font-size:8px;color:var(--gray400);">Avg response</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid var(--gray200);border-radius:10px;padding:14px;border-top:3px solid #2878c8;position:relative;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div><div style="font-size:11px;font-weight:600;color:var(--black);">Finance Agent</div><div style="font-size:9px;color:var(--gray400);">Reporting &amp; Anomalies</div></div>
+                <div style="background:#f0fdf4;color:#15803d;font-size:9px;font-weight:600;padding:2px 7px;border-radius:100px;border:1px solid #bbf7d0;">Active</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;justify-content:space-between;padding:5px 8px;background:var(--gray50);border-radius:5px;border:1px solid var(--gray100);">
+                  <span style="font-size:9px;color:var(--gray600);">Q3 Report</span><span style="font-size:9px;color:#15803d;font-weight:600;">Done</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:5px 8px;background:var(--gray50);border-radius:5px;border:1px solid var(--gray100);">
+                  <span style="font-size:9px;color:var(--gray600);">Anomaly scan</span><span style="font-size:9px;color:#1a4a7a;font-weight:600;">Running</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid var(--gray200);border-radius:10px;padding:14px;border-top:3px solid #2878c8;position:relative;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div><div style="font-size:11px;font-weight:600;color:var(--black);">HR Agent</div><div style="font-size:9px;color:var(--gray400);">Recruiting &amp; Onboarding</div></div>
+                <div style="background:#f0fdf4;color:#15803d;font-size:9px;font-weight:600;padding:2px 7px;border-radius:100px;border:1px solid #bbf7d0;">Active</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div style="background:var(--gray50);border-radius:6px;padding:8px;border:1px solid var(--gray100);">
+                  <div style="font-size:18px;font-weight:600;color:var(--black);font-family:Georgia,serif;" id="dc3">0</div>
+                  <div style="font-size:8px;color:var(--gray400);">CVs screened</div>
+                </div>
+                <div style="background:var(--gray50);border-radius:6px;padding:8px;border:1px solid var(--gray100);">
+                  <div style="font-size:18px;font-weight:600;color:#1a4a7a;font-family:Georgia,serif;">94%</div>
+                  <div style="font-size:8px;color:var(--gray400);">Match accuracy</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Activity bar -->
+          <div style="margin:0 18px 14px;background:var(--gray50);border:1px solid var(--gray200);border-radius:8px;padding:10px 14px;">
+            <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:6px;">Live activity</div>
+            <div id="dash-log" style="display:flex;flex-direction:column;gap:4px;font-family:monospace;font-size:10px;color:var(--gray600);"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+<script>
+(function(){
+  var wrap = document.getElementById('dash-wrap');
+  var outer = document.getElementById('dash-outer');
+  if(!wrap||!outer) return;
+  function updateTilt(){
+    var rect = outer.getBoundingClientRect();
+    var progress = 1 - Math.max(0,Math.min(1, rect.top / (window.innerHeight * 0.55)));
+    var angle = 26 - progress*26;
+    var sc = 0.9 + progress*0.1;
+    wrap.style.transform='perspective(1400px) rotateX('+angle+'deg) scale('+sc+')';
+  }
+  window.addEventListener('scroll',updateTilt,{passive:true});
+  updateTilt();
+  var c1=0,c2=0,c3=0;
+  setInterval(function(){
+    c1+=Math.floor(Math.random()*2)+1;
+    c2+=Math.floor(Math.random()*3)+1;
+    c3+=Math.floor(Math.random()*4)+2;
+    var e1=document.getElementById('dc1'),e2=document.getElementById('dc2'),e3=document.getElementById('dc3');
+    if(e1)e1.textContent=c1;if(e2)e2.textContent=c2;if(e3)e3.textContent=c3;
+  },2200);
+  var logs=['Contract Agent · NDA_Supplier.pdf reviewed','Support Agent · ticket #4821 resolved in 4s','Finance Agent · anomaly detected — INV-8829','HR Agent · 3 candidates shortlisted','Contract Agent · Employment_82.docx drafted','Support Agent · 94% satisfaction rate','Finance Agent · Q3 report complete','HR Agent · interview scheduled for Maria S.'];
+  var li=0,logEl=document.getElementById('dash-log');
+  function addLog(){
+    if(!logEl)return;
+    var row=document.createElement('div');
+    row.style.cssText='display:flex;gap:10px;opacity:0;transition:opacity 0.3s;';
+    row.innerHTML='<span style="color:var(--gray400);">'+(new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}))+'</span><span>'+logs[li%logs.length]+'</span>';
+    logEl.insertBefore(row,logEl.firstChild);
+    setTimeout(function(){row.style.opacity='1';},50);
+    if(logEl.children.length>3)logEl.removeChild(logEl.lastChild);
+    li++;
+  }
+  addLog();
+  setInterval(addLog,2800);
+})();
+</script>
+
+
+<!-- ── AI AGENTS SHOWCASE ── -->
+<section style="background:var(--gray50);padding:96px 56px;overflow:hidden;position:relative;">
+
+  <!-- animated background agents -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;">
+    <!-- grid lines -->
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px;"></div>
+    <!-- floating mini agent cards in bg -->
+  </div>
+
+  <div style="max-width:1120px;margin:0 auto;position:relative;z-index:2;">
+
+    <div style="margin-bottom:56px;">
+      <div style="font-size:10.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">AI Agents at work</div>
+      <h2 style="font-family:var(--serif);font-size:clamp(24px,4.5vw,52px);font-weight:400;line-height:1.1;color:var(--white);margin-bottom:14px;">Your team, extended<br><em style="font-style:italic;color:var(--gray400);">by agents that never stop.</em></h2>
+      <p style="font-size:clamp(13px,1.5vw,15px);font-weight:300;color:rgba(255,255,255,0.45);max-width:480px;line-height:1.75;">Each agent is purpose-built for one job — and does it better, faster, and cheaper than a hire.</p>
+    </div>
+
+    <!-- Agent grid — asymmetric 3D -->
+    <div class="agent-section-grid" style="display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:auto auto;gap:clamp(12px,1.5vw,20px);perspective:1200px;">
+
+      <!-- Agent 1: Contract — tall left, BLUE -->
+      <div id="ag1" style="grid-row:1/3;background:linear-gradient(145deg,#1a4a7a 0%,#1e5ca0 35%,#2878c8 65%,#1a4f8a 100%);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:24px;position:relative;overflow:hidden;transform:perspective(1000px) rotateY(3deg) rotateX(-1deg);box-shadow:-14px 28px 72px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.15);transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),box-shadow 0.5s ease;" onmouseover="this.style.transform='perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-6px)';this.style.boxShadow='0 40px 80px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.2)'" onmouseout="this.style.transform='perspective(1000px) rotateY(3deg) rotateX(-1deg)';this.style.boxShadow='-14px 28px 72px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.15)'">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 10%,rgba(255,255,255,0.3) 50%,transparent 90%);"></div>
+        <div style="position:absolute;top:0;right:0;width:180px;height:180px;background:radial-gradient(circle at 70% 20%,rgba(120,180,255,0.15),transparent 65%);pointer-events:none;"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:5px;">Contract Agent</div>
+            <div style="font-size:15px;font-weight:600;color:#fff;">Legal &amp; Compliance</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:4px 10px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 2.5s ease-in-out infinite;"></div>
+            <span style="font-size:10px;font-weight:600;color:rgba(255,255,255,0.5);">Active</span>
+          </div>
+        </div>
+        <div style="background:rgba(0,0,0,0.22);border-radius:12px;padding:16px 18px;font-family:monospace;font-size:11px;flex:1;border:1px solid rgba(255,255,255,0.05);">
+          <div style="color:rgba(255,255,255,0.25);margin-bottom:10px;font-size:10px;">// Processing contracts</div>
+          <div id="ag1-log" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:14px 16px;border:1px solid rgba(255,255,255,0.06);">
+            <div id="ag1-count" style="font-family:var(--serif);font-size:30px;color:#fff;line-height:1;">0</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:4px;">Contracts today</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:14px 16px;border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-family:var(--serif);font-size:30px;color:rgba(255,255,255,0.85);line-height:1;">&ndash;95%</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:4px;">Time saved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 2: Support — wide top right, BLUE -->
+      <div style="background:linear-gradient(145deg,#0d2e5a 0%,#1a4a7a 40%,#1e5ca0 100%);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:28px;position:relative;overflow:hidden;transform:perspective(1000px) rotateX(3deg) rotateY(-3deg);box-shadow:14px 22px 60px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.1);transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),box-shadow 0.5s ease;" onmouseover="this.style.transform='perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-5px)'" onmouseout="this.style.transform='perspective(1000px) rotateX(3deg) rotateY(-3deg)'">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);"></div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;">
+          <div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:5px;">Support Agent</div>
+            <div style="font-size:15px;font-weight:600;color:#fff;">Customer Ops</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="ag2-count" style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1;">0</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;">Resolved today</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px 12px;font-size:11px;color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.05);">Where is my order #4821?</div>
+          <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:10px 12px;font-size:11px;color:#fff;border:1px solid rgba(255,255,255,0.1);">Dispatched 2h ago. ETA tomorrow 14:00.</div>
+        </div>
+        <div style="height:2px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;">
+          <div class="ag-progress" style="height:100%;background:rgba(255,255,255,0.4);border-radius:2px;width:0%;transition:width 0.6s;"></div>
+        </div>
+      </div>
+
+      <!-- Bottom right: Finance + Recruiting side by side -->
+      <div class="agent-bottom-right" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.5vw,20px);">
+
+        <!-- Agent 3: Finance — WHITE -->
+        <div style="background:#fff;border:1px solid var(--gray200);border-radius:20px;padding:24px;position:relative;overflow:hidden;transform:perspective(800px) rotateY(2deg) rotateX(-2deg);box-shadow:8px 18px 52px rgba(0,0,0,0.1);transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);" onmouseover="this.style.transform='perspective(800px) rotateY(0deg) rotateX(0deg) translateY(-4px)'" onmouseout="this.style.transform='perspective(800px) rotateY(2deg) rotateX(-2deg)'">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#1a4a7a,#2878c8);border-radius:20px 20px 0 0;"></div>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--gray400);margin-bottom:4px;">Finance Agent</div>
+            <div style="font-size:13px;font-weight:600;color:var(--black);">Reporting</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;padding:7px 10px;background:var(--gray50);border-radius:7px;border:1px solid var(--gray100);">
+              <span style="font-size:11px;color:var(--gray600);">Q3 Report</span>
+              <span style="font-size:11px;color:#1a4a7a;font-weight:600;">Done</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:7px 10px;background:var(--gray50);border-radius:7px;border:1px solid var(--gray100);">
+              <span style="font-size:11px;color:var(--gray600);">Anomaly scan</span>
+              <span class="ag-blink" style="font-size:11px;color:var(--black);font-weight:600;">Running</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:7px 10px;background:var(--gray50);border-radius:7px;border:1px solid var(--gray100);">
+              <span style="font-size:11px;color:var(--gray600);">Forecast</span>
+              <span style="font-size:11px;color:var(--gray400);">Queued</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agent 4: Recruiting — WHITE -->
+        <div style="background:#fff;border:1px solid var(--gray200);border-radius:20px;padding:24px;position:relative;overflow:hidden;transform:perspective(800px) rotateY(-2deg) rotateX(2deg);box-shadow:6px 20px 48px rgba(0,0,0,0.09);transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);" onmouseover="this.style.transform='perspective(800px) rotateY(0deg) rotateX(0deg) translateY(-4px)'" onmouseout="this.style.transform='perspective(800px) rotateY(-2deg) rotateX(2deg)'">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#1a4a7a,#2878c8);border-radius:20px 20px 0 0;"></div>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--gray400);margin-bottom:4px;">Recruiting Agent</div>
+            <div style="font-size:13px;font-weight:600;color:var(--black);">HR &amp; Talent</div>
+          </div>
+          <div style="font-size:11px;color:var(--gray400);margin-bottom:10px;">Screening: Senior Dev</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--gray50);border-radius:7px;border:1px solid var(--gray100);">
+              <span style="font-size:11px;color:var(--gray800);">Maria S.</span>
+              <span style="font-size:10.5px;font-weight:600;color:#1a4a7a;">Match</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--gray50);border-radius:7px;border:1px solid var(--gray100);">
+              <span style="font-size:11px;color:var(--gray800);">Tom W.</span>
+              <span style="font-size:10.5px;font-weight:600;color:#1a4a7a;">Match</span>
+            </div>
+            <div style="padding:6px 10px;background:var(--gray50);border-radius:7px;border:1px solid var(--gray100);">
+              <span style="font-size:11px;color:var(--gray400);">14 screened out</span>
+            </div>
+          </div>
+          <div id="ag4-count" style="font-size:10px;color:var(--gray400);margin-top:10px;">0 CVs today</div>
+        </div>
+
+      </div><!-- end bottom right -->
+
+    </div>
+    <!-- Bottom comparison bar -->
+    <div style="margin-top:20px;background:#111214;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+
+      <!-- Status -->
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <div style="width:7px;height:7px;border-radius:50%;background:#22c55e;animation:blink 2s ease-in-out infinite;"></div>
+        <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);">4 agents active</span>
+      </div>
+
+      <div style="width:1px;height:32px;background:rgba(255,255,255,0.08);flex-shrink:0;"></div>
+
+      <!-- Cost comparison examples -->
+      <div style="display:flex;align-items:center;gap:20px;flex:1;flex-wrap:wrap;">
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="text-align:center;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:4px;">Human</div>
+            <div style="font-family:var(--serif);font-size:18px;color:rgba(255,255,255,0.4);text-decoration:line-through;">€48k/yr</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.2);margin-top:2px;">Customer Support</div>
+          </div>
+          <div style="font-size:18px;color:rgba(255,255,255,0.15);">→</div>
+          <div style="text-align:center;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">AI Agent</div>
+            <div style="font-family:var(--serif);font-size:18px;color:#fff;font-weight:400;">€2.4k/yr</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;">Same output, 24/7</div>
+          </div>
+        </div>
+
+        <div style="width:1px;height:32px;background:rgba(255,255,255,0.06);"></div>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="text-align:center;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:4px;">Human</div>
+            <div style="font-family:var(--serif);font-size:18px;color:rgba(255,255,255,0.4);text-decoration:line-through;">€65k/yr</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.2);margin-top:2px;">Finance Analyst</div>
+          </div>
+          <div style="font-size:18px;color:rgba(255,255,255,0.15);">→</div>
+          <div style="text-align:center;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">AI Agent</div>
+            <div style="font-family:var(--serif);font-size:18px;color:#fff;font-weight:400;">€3.6k/yr</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;">Reports, forecasts, anomalies</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="width:1px;height:32px;background:rgba(255,255,255,0.08);flex-shrink:0;"></div>
+
+      <a href="https://calendly.com/ap-apcw/" target="_blank" style="flex-shrink:0;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:10px 20px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">Build my agents &rarr;</a>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.ag-blink { animation:blink 1.4s ease-in-out infinite; }
+.ag-log-line { font-size:10.5px;color:rgba(255,255,255,0.5);padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.05);animation:agFadeIn 0.4s ease; }
+.ag-log-line .ok { color:rgba(255,255,255,0.75); }
+.ag-log-line .flag { color:rgba(255,255,255,0.45); }
+@keyframes agFadeIn { from{opacity:0;transform:translateY(3px)} to{opacity:1;transform:translateY(0)} }
+</style>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+var contractLogs = [
+  '<span class="ok">&#10003;</span> NDA_Supplier_2024.pdf &mdash; reviewed',
+  '<span class="ok">&#10003;</span> Employment_Contract_82.docx &mdash; drafted',
+  '<span class="flag">&#9651;</span> Service_Agreement_11.pdf &mdash; 2 flags',
+  '<span class="ok">&#10003;</span> Partnership_MOU.docx &mdash; approved',
+  '<span class="ok">&#10003;</span> NDA_Client_Apex.pdf &mdash; reviewed',
+  '<span class="flag">&#9651;</span> Vendor_Agreement.docx &mdash; 1 flag',
+  '<span class="ok">&#10003;</span> Employment_Contract_83.docx &mdash; drafted',
+];
+var cLogIdx=0,cCount=0;
+function runContractAgent(){
+  var log=document.getElementById('ag1-log');if(!log)return;
+  var line=document.createElement('div');line.className='ag-log-line';
+  line.innerHTML=contractLogs[cLogIdx%contractLogs.length];
+  log.appendChild(line);
+  if(log.children.length>5)log.removeChild(log.children[0]);
+  cLogIdx++;cCount++;
+  var el=document.getElementById('ag1-count');if(el)el.textContent=cCount;
+}
+setInterval(runContractAgent,1800);
+var sCount=0;
+function runSupportAgent(){
+  sCount+=Math.floor(Math.random()*3)+1;
+  var el=document.getElementById('ag2-count');if(el)el.textContent=sCount+' resolved';
+  var bar=document.querySelector('.ag-progress');if(bar)bar.style.width=Math.min(100,(sCount/200)*100)+'%';
+}
+setInterval(runSupportAgent,2400);
+var cvCount=0;
+function runHRAgent(){
+  cvCount+=Math.floor(Math.random()*4)+2;
+  var el=document.getElementById('ag4-count');if(el)el.textContent=cvCount+' CVs processed today';
+}
+setInterval(runHRAgent,3100);
+setTimeout(runContractAgent,400);
+setTimeout(runSupportAgent,800);
+setTimeout(runHRAgent,1200);
+
+</script>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="sec test-sec" id="results">
+  <div class="mw">
+    <div class="slbl">Client Testimonials</div>
+    <h2 class="sh2">What clients <em>say</em></h2>
+    <div class="test-grid">
+
+      <div class="tcard feat">
+        <p class="tq">"We worked with Ahmet from initial strategy design to end-to-end execution. The measured KPIs truly blew us away."</p>
+        <div class="kpis">
+          <div><div class="kn">–95%</div><div class="kl">Time on contract creation</div></div>
+          <div><div class="kn">–80%</div><div class="kl">Front-office operating costs</div></div>
+          <div><div class="kn">+12%</div><div class="kl">Absolute EBITDA growth</div></div>
+        </div>
+        <div class="tauth"><div class="tav">MK</div><div><div class="tname">Martin Knebel</div><div class="trole">CEO, ACVmed System</div></div></div>
+      </div>
+
+      <div class="tcard">
+        <p class="tq">"Only work with Ahmet if you truly want to change something. He commits to the outcome — and won't stop until real progress is visible."</p>
+        <div class="tauth" style="margin-top:auto;"><div class="tav">MZ</div><div><div class="tname">Marek Zieliński</div><div class="trole">Managing Director, Clearstone</div></div></div>
+      </div>
+
+      <div class="tcard" style="grid-column:span 2;">
+        <p class="tq" style="font-size:14px;">"He challenges the status quo relentlessly, asks the hard questions, and genuinely cares about creating real, lasting impact — not just something that looks good on paper."</p>
+        <div class="tauth"><div class="tav">MZ</div><div><div class="tname">Marek Zieliński</div><div class="trole">Managing Director, Clearstone</div></div></div>
+      </div>
+
+      <div class="tcard" style="justify-content:space-between;">
+        <p class="tq" style="font-size:14px;color:var(--gray600);">Become our next case study.</p>
+        <a href="https://cal.com/ahmet-pehlivan/30min" class="btn" style="background:var(--black);color:var(--white);border:1px solid var(--black);font-size:13px;padding:10px 20px;width:fit-content;" target="_blank">Book a Call →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+t<!-- ── AGENT ROLES ── -->
+<section style="background:var(--gray50);padding:clamp(56px,7vw,96px) clamp(20px,5vw,80px);">
+<div style="max-width:1140px;margin:0 auto;">
+
+  <div style="margin-bottom:52px;">
+    <div style="font-size:10.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">Replace headcount with AI</div>
+    <h2 style="font-family:var(--serif);font-size:clamp(28px,4vw,52px);font-weight:400;line-height:1.1;color:var(--black);margin-bottom:14px;">One AI Agent per role.<br><em style="color:var(--gray400);font-style:italic;">€10k/yr. No exceptions.</em></h2>
+    <p style="font-size:15px;font-weight:300;color:var(--gray600);max-width:540px;line-height:1.75;">Every role below costs €30k–€65k/yr in salary alone. Watch each AI Agent do the same work — live.</p>
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;" id="role-tabs">
+    <button class="role-tab role-tab-active" onclick="roleSwitch(0,this)">Social Media Manager</button>
+    <button class="role-tab" onclick="roleSwitch(1,this)">HR Assistant</button>
+    <button class="role-tab" onclick="roleSwitch(2,this)">Marketing Assistant</button>
+    <button class="role-tab" onclick="roleSwitch(3,this)">Customer Support</button>
+    <button class="role-tab" onclick="roleSwitch(4,this)">Data Entry Clerk</button>
+    <button class="role-tab" onclick="roleSwitch(5,this)">Invoice Specialist</button>
+  </div>
+
+  <div id="role-panels">
+    
+    <div class="role-panel" id="role-0" style="animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1);">
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(14px,2vw,28px);align-items:start;">
+
+        <!-- Visual demo -->
+        <div style="background:#0d0f14;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+          <!-- Mac title bar -->
+          <div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:7px;background:#0a0a0b;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#28C840;"></div>
+            <div style="flex:1;text-align:center;">
+              <span style="font-size:10.5px;color:rgba(255,255,255,0.25);font-family:monospace;">Social Media Manager Agent</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:100px;padding:3px 8px;">
+              <div style="width:5px;height:5px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;"></div>
+              <span style="font-size:9px;font-weight:600;color:rgba(34,197,94,0.8);">LIVE</span>
+            </div>
+          </div>
+          <!-- Chat area -->
+          <div style="padding:20px;min-height:260px;">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+          <div style="align-self:flex-end;background:rgba(255,255,255,0.1);border-radius:12px 12px 2px 12px;padding:9px 13px;font-size:11.5px;color:#fff;max-width:80%;">Create a LinkedIn post about AI replacing repetitive jobs</div>
+          <div style="display:flex;gap:8px;align-self:flex-start;max-width:92%;"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;margin-top:2px;">AI</div>
+          <div class="demo-ai-resp" style="background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;padding:11px 13px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.65;opacity:0;transition:opacity 0.6s 0.8s;">"Every company still hiring for repetitive work in 2026 is burning money. The best operators I know have already replaced 40% of their ops with AI — not by laying people off, but by not hiring their next 10 roles."<br><br><span style="color:rgba(255,255,255,0.4);font-size:10px;">1,240 chars · 5 hashtags · optimised for engagement</span></div></div>
+          <div class="demo-steps" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 1.8s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Visual generated · 1080×1080 · brand colours</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 2.4s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#8594; Posting to LinkedIn, Instagram, X...</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 3.0s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Live · 4 platforms · 09:02 AM</div>
+          </div></div>
+          </div>
+          <!-- Bottom metric bar -->
+          <div style="padding:10px 18px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);font-family:monospace;">apcw-agent-1 · on-premise · GDPR compliant</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);">&#9679; no data leaves your infra</span>
+          </div>
+        </div>
+
+        <!-- Info + cost -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:22px 20px;border-top:3px solid #6366f1;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">What it handles</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;"><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Writes posts, threads and ad copy on demand</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Schedules across LinkedIn, Instagram, X, TikTok</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Replies to comments and DMs instantly</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">A/B tests copy, tracks performance, reports</span></li></ul>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--white);border:1px solid var(--gray200);border-radius:12px;padding:18px 16px;">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:8px;">Human hire</div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--gray300);text-decoration:line-through;line-height:1;margin-bottom:4px;">€42k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:var(--gray400);line-height:1.4;">+ tools + management overhead</div>
+            </div>
+            <div style="background:linear-gradient(145deg,#1a4a7a 0%,#2878c8 100%);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);"></div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">AI Agent</div>
+              <div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1;margin-bottom:4px;">€10k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.55);">24/7 · zero overhead</div>
+            </div>
+          </div>
+          <a href="https://calendly.com/ap-apcw/" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;padding:13px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='var(--black)'">Deploy the Social Media Manager Agent &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-panel" id="role-1" style="display:none;animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1);">
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(14px,2vw,28px);align-items:start;">
+
+        <!-- Visual demo -->
+        <div style="background:#0d0f14;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+          <!-- Mac title bar -->
+          <div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:7px;background:#0a0a0b;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#28C840;"></div>
+            <div style="flex:1;text-align:center;">
+              <span style="font-size:10.5px;color:rgba(255,255,255,0.25);font-family:monospace;">HR Assistant Agent</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:100px;padding:3px 8px;">
+              <div style="width:5px;height:5px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;"></div>
+              <span style="font-size:9px;font-weight:600;color:rgba(34,197,94,0.8);">LIVE</span>
+            </div>
+          </div>
+          <!-- Chat area -->
+          <div style="padding:20px;min-height:260px;">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+          <div style="align-self:flex-end;background:rgba(255,255,255,0.1);border-radius:12px 12px 2px 12px;padding:9px 13px;font-size:11.5px;color:#fff;max-width:80%;">Screen these 24 CVs for Senior Developer. Rank top 3.</div>
+          <div style="display:flex;gap:8px;align-self:flex-start;max-width:92%;"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#1a4a7a,#2878c8);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;margin-top:2px;">AI</div>
+          <div class="demo-ai-resp" style="background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;padding:11px 13px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.65;opacity:0;transition:opacity 0.6s 0.8s;">Analysed 24 applications...<br><br><b style="color:#fff;">&#35;1 Maria S.</b> — 94% match · 6yr React · System design<br><b style="color:#fff;">&#35;2 Tom W.</b> — 88% match · 5yr TypeScript · OSS contrib<br><b style="color:#fff;">&#35;3 Jonas K.</b> — 82% match · 4yr Vue · Fast growth signal</div></div>
+          <div class="demo-steps" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 1.8s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#8594; Interview slots sent to all 3 candidates</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 2.4s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Rejection emails sent to 21 others (politely)</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 3.0s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Onboarding plan prepared for top candidate</div>
+          </div></div>
+          </div>
+          <!-- Bottom metric bar -->
+          <div style="padding:10px 18px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);font-family:monospace;">apcw-agent-2 · on-premise · GDPR compliant</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);">&#9679; no data leaves your infra</span>
+          </div>
+        </div>
+
+        <!-- Info + cost -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:22px 20px;border-top:3px solid #2878c8;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">What it handles</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;"><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Screens CVs and ranks candidates by fit</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Schedules interviews, sends confirmations</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Drafts offer letters and onboarding plans</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Answers HR policy queries instantly</span></li></ul>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--white);border:1px solid var(--gray200);border-radius:12px;padding:18px 16px;">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:8px;">Human hire</div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--gray300);text-decoration:line-through;line-height:1;margin-bottom:4px;">€48k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:var(--gray400);line-height:1.4;">+ benefits + HR software</div>
+            </div>
+            <div style="background:linear-gradient(145deg,#1a4a7a 0%,#2878c8 100%);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);"></div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">AI Agent</div>
+              <div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1;margin-bottom:4px;">€10k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.55);">24/7 · zero overhead</div>
+            </div>
+          </div>
+          <a href="https://calendly.com/ap-apcw/" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;padding:13px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='var(--black)'">Deploy the HR Assistant Agent &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-panel" id="role-2" style="display:none;animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1);">
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(14px,2vw,28px);align-items:start;">
+
+        <!-- Visual demo -->
+        <div style="background:#0d0f14;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+          <!-- Mac title bar -->
+          <div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:7px;background:#0a0a0b;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#28C840;"></div>
+            <div style="flex:1;text-align:center;">
+              <span style="font-size:10.5px;color:rgba(255,255,255,0.25);font-family:monospace;">Marketing Assistant Agent</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:100px;padding:3px 8px;">
+              <div style="width:5px;height:5px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;"></div>
+              <span style="font-size:9px;font-weight:600;color:rgba(34,197,94,0.8);">LIVE</span>
+            </div>
+          </div>
+          <!-- Chat area -->
+          <div style="padding:20px;min-height:260px;">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+          <div style="align-self:flex-end;background:rgba(255,255,255,0.1);border-radius:12px 12px 2px 12px;padding:9px 13px;font-size:11.5px;color:#fff;max-width:80%;">Write a Q2 campaign brief targeting mid-market CFOs</div>
+          <div style="display:flex;gap:8px;align-self:flex-start;max-width:92%;"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;margin-top:2px;">AI</div>
+          <div class="demo-ai-resp" style="background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;padding:11px 13px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.65;opacity:0;transition:opacity 0.6s 0.8s;"><b style="color:#fff;">Campaign Brief — Q2 Product Launch</b><br><br>Target: CFOs · 100–500 employees<br>Message: Reduce operational costs 20% in 90 days<br>Channels: LinkedIn + Email + Search<br>Tone: Direct, data-driven, no fluff</div></div>
+          <div class="demo-steps" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 1.8s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; 5 LinkedIn ad variations drafted</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 2.4s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#8594; 4-part email nurture sequence written</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 3.0s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Landing page A/B copy ready</div>
+          </div></div>
+          </div>
+          <!-- Bottom metric bar -->
+          <div style="padding:10px 18px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);font-family:monospace;">apcw-agent-3 · on-premise · GDPR compliant</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);">&#9679; no data leaves your infra</span>
+          </div>
+        </div>
+
+        <!-- Info + cost -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:22px 20px;border-top:3px solid #7c3aed;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">What it handles</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;"><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Writes campaign briefs, copy, landing pages</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Produces blog posts, newsletters, ad variations</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Runs SEO research and optimisation</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Generates monthly performance reports</span></li></ul>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--white);border:1px solid var(--gray200);border-radius:12px;padding:18px 16px;">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:8px;">Human hire</div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--gray300);text-decoration:line-through;line-height:1;margin-bottom:4px;">€45k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:var(--gray400);line-height:1.4;">+ tools + ad spend management</div>
+            </div>
+            <div style="background:linear-gradient(145deg,#1a4a7a 0%,#2878c8 100%);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);"></div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">AI Agent</div>
+              <div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1;margin-bottom:4px;">€10k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.55);">24/7 · zero overhead</div>
+            </div>
+          </div>
+          <a href="https://calendly.com/ap-apcw/" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;padding:13px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='var(--black)'">Deploy the Marketing Assistant Agent &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-panel" id="role-3" style="display:none;animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1);">
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(14px,2vw,28px);align-items:start;">
+
+        <!-- Visual demo -->
+        <div style="background:#0d0f14;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+          <!-- Mac title bar -->
+          <div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:7px;background:#0a0a0b;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#28C840;"></div>
+            <div style="flex:1;text-align:center;">
+              <span style="font-size:10.5px;color:rgba(255,255,255,0.25);font-family:monospace;">Customer Support Agent</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:100px;padding:3px 8px;">
+              <div style="width:5px;height:5px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;"></div>
+              <span style="font-size:9px;font-weight:600;color:rgba(34,197,94,0.8);">LIVE</span>
+            </div>
+          </div>
+          <!-- Chat area -->
+          <div style="padding:20px;min-height:260px;">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+          <div style="align-self:flex-end;background:rgba(255,255,255,0.1);border-radius:12px 12px 2px 12px;padding:9px 13px;font-size:11.5px;color:#fff;max-width:80%;">I ordered 5 days ago and heard nothing. Where is my package?</div>
+          <div style="display:flex;gap:8px;align-self:flex-start;max-width:92%;"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#059669,#10b981);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;margin-top:2px;">AI</div>
+          <div class="demo-ai-resp" style="background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;padding:11px 13px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.65;opacity:0;transition:opacity 0.6s 0.8s;">I found your order <b style="color:#fff;">#ORD-4821</b>.<br><br>Status: <b style="color:#10b981;">Dispatched</b> · 2 days ago via DHL<br>ETA: <b style="color:#fff;">tomorrow, 10:00–14:00</b><br><br>Tracking link sent to your email.</div></div>
+          <div class="demo-steps" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 1.8s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Resolved in 4 seconds</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 2.4s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#8594; Satisfaction survey sent automatically</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 3.0s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; CRM updated · FAQ entry added</div>
+          </div></div>
+          </div>
+          <!-- Bottom metric bar -->
+          <div style="padding:10px 18px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);font-family:monospace;">apcw-agent-4 · on-premise · GDPR compliant</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);">&#9679; no data leaves your infra</span>
+          </div>
+        </div>
+
+        <!-- Info + cost -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:22px 20px;border-top:3px solid #059669;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">What it handles</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;"><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Resolves 80% of tickets without human input</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Detects sentiment, escalates edge cases</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Updates FAQ and knowledge base automatically</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Sends follow-up surveys after resolution</span></li></ul>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--white);border:1px solid var(--gray200);border-radius:12px;padding:18px 16px;">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:8px;">Human hire</div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--gray300);text-decoration:line-through;line-height:1;margin-bottom:4px;">€36k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:var(--gray400);line-height:1.4;">+ training + turnover costs</div>
+            </div>
+            <div style="background:linear-gradient(145deg,#1a4a7a 0%,#2878c8 100%);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);"></div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">AI Agent</div>
+              <div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1;margin-bottom:4px;">€10k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.55);">24/7 · zero overhead</div>
+            </div>
+          </div>
+          <a href="https://calendly.com/ap-apcw/" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;padding:13px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='var(--black)'">Deploy the Customer Support Agent &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-panel" id="role-4" style="display:none;animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1);">
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(14px,2vw,28px);align-items:start;">
+
+        <!-- Visual demo -->
+        <div style="background:#0d0f14;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+          <!-- Mac title bar -->
+          <div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:7px;background:#0a0a0b;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#28C840;"></div>
+            <div style="flex:1;text-align:center;">
+              <span style="font-size:10.5px;color:rgba(255,255,255,0.25);font-family:monospace;">Data Entry Clerk Agent</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:100px;padding:3px 8px;">
+              <div style="width:5px;height:5px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;"></div>
+              <span style="font-size:9px;font-weight:600;color:rgba(34,197,94,0.8);">LIVE</span>
+            </div>
+          </div>
+          <!-- Chat area -->
+          <div style="padding:20px;min-height:260px;">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+          <div style="align-self:flex-end;background:rgba(255,255,255,0.1);border-radius:12px 12px 2px 12px;padding:9px 13px;font-size:11.5px;color:#fff;max-width:80%;">Import supplier CSV (842 rows), clean it, update CRM</div>
+          <div style="display:flex;gap:8px;align-self:flex-start;max-width:92%;"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#d97706,#f59e0b);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;margin-top:2px;">AI</div>
+          <div class="demo-ai-resp" style="background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;padding:11px 13px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.65;opacity:0;transition:opacity 0.6s 0.8s;">Processing <b style="color:#fff;">supplier_Q1.csv</b> (842 rows)...<br><br>&#10003; Imported: 842 rows<br>&#9651; Duplicates: 3 removed<br>&#10003; Formats normalised (phone, email)<br>&#10003; CRM: 120 new contacts added<br><br>Accuracy: <b style="color:#f59e0b;">99.9%</b> · Time: <b style="color:#fff;">11 seconds</b></div></div>
+          <div class="demo-steps" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 1.8s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Reconciled with ERP data</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 2.4s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#8594; Monthly audit: 0 errors across 4,200 records</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 3.0s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Export ready for finance team</div>
+          </div></div>
+          </div>
+          <!-- Bottom metric bar -->
+          <div style="padding:10px 18px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);font-family:monospace;">apcw-agent-5 · on-premise · GDPR compliant</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);">&#9679; no data leaves your infra</span>
+          </div>
+        </div>
+
+        <!-- Info + cost -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:22px 20px;border-top:3px solid #d97706;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">What it handles</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;"><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Imports, cleans and validates data instantly</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Detects and removes duplicates automatically</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Migrates records between systems: zero errors</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Runs scheduled data quality audits</span></li></ul>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--white);border:1px solid var(--gray200);border-radius:12px;padding:18px 16px;">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:8px;">Human hire</div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--gray300);text-decoration:line-through;line-height:1;margin-bottom:4px;">€32k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:var(--gray400);line-height:1.4;">+ high error rate + slow throughput</div>
+            </div>
+            <div style="background:linear-gradient(145deg,#1a4a7a 0%,#2878c8 100%);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);"></div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">AI Agent</div>
+              <div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1;margin-bottom:4px;">€10k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.55);">24/7 · zero overhead</div>
+            </div>
+          </div>
+          <a href="https://calendly.com/ap-apcw/" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;padding:13px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='var(--black)'">Deploy the Data Entry Clerk Agent &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-panel" id="role-5" style="display:none;animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1);">
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(14px,2vw,28px);align-items:start;">
+
+        <!-- Visual demo -->
+        <div style="background:#0d0f14;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+          <!-- Mac title bar -->
+          <div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:7px;background:#0a0a0b;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#28C840;"></div>
+            <div style="flex:1;text-align:center;">
+              <span style="font-size:10.5px;color:rgba(255,255,255,0.25);font-family:monospace;">Invoice Specialist Agent</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:100px;padding:3px 8px;">
+              <div style="width:5px;height:5px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;"></div>
+              <span style="font-size:9px;font-weight:600;color:rgba(34,197,94,0.8);">LIVE</span>
+            </div>
+          </div>
+          <!-- Chat area -->
+          <div style="padding:20px;min-height:260px;">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+          <div style="align-self:flex-end;background:rgba(255,255,255,0.1);border-radius:12px 12px 2px 12px;padding:9px 13px;font-size:11.5px;color:#fff;max-width:80%;">Process all incoming invoices from today. Flag anything unusual.</div>
+          <div style="display:flex;gap:8px;align-self:flex-start;max-width:92%;"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#ef4444);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;margin-top:2px;">AI</div>
+          <div class="demo-ai-resp" style="background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;padding:11px 13px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.65;opacity:0;transition:opacity 0.6s 0.8s;">Processed <b style="color:#fff;">18 invoices</b> today.<br><br>&#10003; 17 validated and archived<br>&#9651; <b style="color:#ef4444;">1 flagged:</b> INV-8829<br>&nbsp;&nbsp;PO: €4,200 · Invoice: €4,850 · Diff: €650<br><br>&#8594; Payment reminders sent to 4 overdue clients</div></div>
+          <div class="demo-steps" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 1.8s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; VAT verified on all 18 invoices</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 2.4s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#8594; Anomaly report sent to finance manager</div>
+            <div class="ds" style="opacity:0;transition:opacity 0.4s 3.0s;font-size:10.5px;color:rgba(255,255,255,0.4);font-family:monospace;">&#10003; Monthly reconciliation complete</div>
+          </div></div>
+          </div>
+          <!-- Bottom metric bar -->
+          <div style="padding:10px 18px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);font-family:monospace;">apcw-agent-6 · on-premise · GDPR compliant</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.2);">&#9679; no data leaves your infra</span>
+          </div>
+        </div>
+
+        <!-- Info + cost -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:22px 20px;border-top:3px solid #dc2626;">
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">What it handles</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;"><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Processes and archives invoices automatically</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Validates VAT, amounts, purchase orders</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Sends payment reminders to overdue clients</span></li><li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:#1a4a7a;font-weight:700;flex-shrink:0;">&#10003;</span><span style="font-size:13px;color:var(--gray800);">Flags mismatches and anomalies instantly</span></li></ul>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--white);border:1px solid var(--gray200);border-radius:12px;padding:18px 16px;">
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:8px;">Human hire</div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--gray300);text-decoration:line-through;line-height:1;margin-bottom:4px;">€38k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:var(--gray400);line-height:1.4;">+ accounting software + benefits</div>
+            </div>
+            <div style="background:linear-gradient(145deg,#1a4a7a 0%,#2878c8 100%);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);"></div>
+              <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">AI Agent</div>
+              <div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1;margin-bottom:4px;">€10k<span style="font-size:12px;">/yr</span></div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.55);">24/7 · zero overhead</div>
+            </div>
+          </div>
+          <a href="https://calendly.com/ap-apcw/" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;padding:13px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='var(--black)'">Deploy the Invoice Specialist Agent &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+.role-tab { padding:9px 18px;border-radius:100px;border:1px solid var(--gray200);background:var(--white);font-size:13px;font-weight:500;color:var(--gray600);cursor:pointer;font-family:var(--sans);transition:all 0.18s;white-space:nowrap; }
+.role-tab:hover { border-color:var(--gray400);color:var(--black); }
+.role-tab-active { background:var(--black);color:#fff;border-color:var(--black); }
+.role-panel { animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1); }
+</style>
+
+<script>
+function triggerDemoAnim(idx){
+  var panel = document.getElementById('role-'+idx);
+  if(!panel) return;
+  // Show AI response
+  var aiResp = panel.querySelector('.demo-ai-resp');
+  if(aiResp) setTimeout(function(){ aiResp.style.opacity='1'; }, 800);
+  // Show steps
+  var steps = panel.querySelectorAll('.ds');
+  steps.forEach(function(s,i){ setTimeout(function(){ s.style.opacity='1'; }, 1800 + i*600); });
+}
+function roleSwitch(idx, btn){
+  document.querySelectorAll('.role-panel').forEach(function(p){ p.style.display='none'; });
+  document.querySelectorAll('.role-tab').forEach(function(b){ b.classList.remove('role-tab-active'); });
+  document.getElementById('role-'+idx).style.display='block';
+  btn.classList.add('role-tab-active');
+  triggerDemoAnim(idx);
+}
+document.addEventListener('DOMContentLoaded', function(){ triggerDemoAnim(0); });
+</script>
+
+<!-- ── OUR PROCESS ── -->
+<section style="background:var(--white);padding:clamp(56px,7vw,96px) clamp(20px,5vw,80px);">
+<div style="max-width:1120px;margin:0 auto;">
+  <div style="margin-bottom:52px;">
+    <div style="font-size:10.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray400);margin-bottom:14px;">Our Process</div>
+    <h2 style="font-family:var(--serif);font-size:clamp(28px,4vw,52px);font-weight:400;line-height:1.1;color:var(--black);margin-bottom:14px;">From first call to<br><em style="color:var(--gray400);font-style:italic;">full AI operation.</em></h2>
+    <p style="font-size:15px;font-weight:300;color:var(--gray600);max-width:480px;line-height:1.75;">No guessing, no lengthy discovery docs. We embed, we learn, we build, we launch.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(8px,1.5vw,16px);">
+
+    <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:28px 24px;position:relative;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:16px;">01 / Discovery Call</div>
+      <div style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:10px;font-family:var(--serif);">30 minutes. No pitch.</div>
+      <p style="font-size:13px;font-weight:300;color:var(--gray600);line-height:1.65;">We listen to your operations, identify the highest-cost manual processes, and tell you exactly what AI would replace — before you commit to anything.</p>
+    </div>
+
+    <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:28px 24px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:16px;">02 / 3-Month Deep Dive</div>
+      <div style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:10px;font-family:var(--serif);">We become part of your company.</div>
+      <p style="font-size:13px;font-weight:300;color:var(--gray600);line-height:1.65;">For 3 months, APCW embeds directly into your business. We map every process, understand your data, your workflows, your team — and design the exact AI architecture that fits your operations.</p>
+    </div>
+
+    <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:28px 24px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:16px;">03 / AI Agent Build</div>
+      <div style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:10px;font-family:var(--serif);">We build. You approve.</div>
+      <p style="font-size:13px;font-weight:300;color:var(--gray600);line-height:1.65;">We build custom AI Agents for your highest-ROI use cases — on your infrastructure, trained on your data. Weekly demos, full transparency, no black boxes.</p>
+    </div>
+
+    <div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:28px 24px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:16px;">04 / Review & Launch</div>
+      <div style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:10px;font-family:var(--serif);">Live. Measured. Guaranteed.</div>
+      <p style="font-size:13px;font-weight:300;color:var(--gray600);line-height:1.65;">Full deployment, team training, and a contractual guarantee: at least 20% of your targeted operational costs replaced by AI — or we keep working until we get there.</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<style>
+.role-tab { padding:9px 18px;border-radius:100px;border:1px solid var(--gray200);background:var(--white);font-size:13px;font-weight:500;color:var(--gray600);cursor:pointer;font-family:var(--sans);transition:all 0.18s;white-space:nowrap; }
+.role-tab:hover { border-color:var(--gray400);color:var(--black); }
+.role-tab-active { background:var(--black);color:#fff;border-color:var(--black); }
+.role-panel { animation:hwwExpand 0.4s cubic-bezier(0.22,1,0.36,1); }
+</style>
+
+<script>
+// SMM chat animation
+function animateSMM(){
+  var lines = document.querySelectorAll('.smm-line');
+  var steps = document.getElementById('smm-steps');
+  if(!lines.length) return;
+  var delay = 0;
+  lines.forEach(function(l,i){
+    setTimeout(function(){ l.style.opacity='1'; }, delay);
+    delay += 900;
+  });
+  // After writing, show posting steps
+  var postSteps = [
+    {icon:'&#128247;', text:'Generating visual assets...'},
+    {icon:'&#10003;', text:'Image ready · 1080×1080px'},
+    {icon:'&#8594;', text:'Posting to LinkedIn, Instagram, X...'},
+    {icon:'&#10003;', text:'Posted · scheduled for 3 more platforms'},
+  ];
+  postSteps.forEach(function(s, i){
+    setTimeout(function(){
+      if(!steps) return;
+      var row = document.createElement('div');
+      row.innerHTML = '<span style="color:rgba(255,255,255,0.5);">'+s.icon+'</span> <span style="font-size:10.5px;color:rgba(255,255,255,0.45);font-family:monospace;">'+s.text+'</span>';
+      row.style.cssText='display:flex;gap:8px;align-items:center;animation:agFadeIn 0.3s ease;';
+      steps.appendChild(row);
+    }, delay + i*900);
+  });
+}
+
+// Generic role panels — build on demand
+var roleDefs = [
+  null, // SMM already built
+  {
+    label:'HR Assistant', feed:'hr', human:'€48k',
+    chat: [{user:'Screen these 24 CVs for Senior Developer — rank top 3', ai:'Analysed 24 applications against job requirements...<br><br><b>Rank 1:</b> Maria S. — 94% match · 6yr React · System design exp.<br><b>Rank 2:</b> Tom W. — 88% match · 5yr TS · Open source contrib.<br><b>Rank 3:</b> Jonas K. — 82% match · 4yr Vue · Fast learner signal'}],
+    steps:['&#8594; Sending shortlist to hiring manager...','&#10003; Interview slots booked for all 3 candidates','&#8594; Rejection emails sent to remaining 21 (politely)','&#10003; Onboarding checklist prepared for Maria S.'],
+    stats:[['CVs/day','200+'],['Match acc.','94%'],['Time saved','–80%']],
+    tasks:['Screens CVs and ranks candidates automatically','Schedules interviews and sends confirmations','Drafts offer letters and onboarding plans','Answers employee HR queries in seconds']
+  },
+  {
+    label:'Marketing Assistant', feed:'mkt', human:'€45k',
+    chat:[{user:'Write a campaign brief for our Q2 product launch targeting mid-market CFOs', ai:'<b>Campaign Brief — Q2 Product Launch</b><br><br>Target: CFOs at mid-market companies (100–500 employees)<br>Core message: Reduce operational overhead by 20% in 90 days<br>Channels: LinkedIn (primary), Email nurture, Google Search<br>Tone: Direct, data-driven, no fluff<br><br>3 ad copy variants generated &#10003;'}],
+    steps:['&#8594; Creating 5 LinkedIn ad variations...','&#10003; Landing page copy drafted (A/B ready)','&#8594; Email sequence written (4-part nurture)','&#10003; Campaign calendar scheduled · 6 weeks'],
+    stats:[['Pieces/week','40+'],['Time saved','–75%'],['Posts/mo','12']],
+    tasks:['Writes campaign briefs, copy and landing pages','Produces blog posts, newsletters and ad variations','Runs SEO keyword research and optimisation','Generates monthly performance reports']
+  },
+  {
+    label:'Customer Support', feed:'cs', human:'€36k',
+    chat:[{user:'Where is my order? I placed it 5 days ago and haven't heard anything.', ai:'Hi there — I've located your order #ORD-4821.<br><br>Status: <b>Dispatched</b> · 2 days ago via DHL<br>Tracking: DHL-849201-DE<br>Estimated delivery: <b>tomorrow between 10:00–14:00</b><br><br>I've sent the tracking link to your email. Anything else?'}],
+    steps:['&#10003; Query resolved in 4 seconds','&#8594; Satisfaction survey sent automatically','&#10003; CRM updated with resolution notes','&#8594; Knowledge base updated with new FAQ entry'],
+    stats:[['Resolution','94%'],['Response','4 sec'],['Tickets/day','500+']],
+    tasks:['Resolves 80% of tickets without human input','Detects sentiment and escalates edge cases','Updates FAQ and knowledge base automatically','Sends follow-up surveys after resolution']
+  },
+  {
+    label:'Data Entry Clerk', feed:'de', human:'€32k',
+    chat:[{user:'Import and clean this supplier CSV — 842 rows, remove duplicates, update CRM', ai:'Processing supplier_data_Q1.csv (842 rows)...<br><br>&#10003; Imported: 842 rows<br>&#9651; Duplicates found: 3 — removed automatically<br>&#10003; Data cleaned: standardised phone, email formats<br>&#10003; CRM updated: 120 new contacts added<br><br>Accuracy: <b>99.9%</b> · Time: <b>11 seconds</b>'}],
+    steps:['&#10003; Spreadsheet reconciled with ERP data','&#8594; Monthly data quality audit complete','&#10003; 0 errors found across 4,200 records','&#8594; Export ready for finance team'],
+    stats:[['Accuracy','99.9%'],['Speed','10x human'],['Errors','0']],
+    tasks:['Imports, cleans and validates data automatically','Detects and removes duplicates instantly','Migrates records between systems with zero errors','Runs data quality audits on schedule']
+  },
+  {
+    label:'Invoice Specialist', feed:'inv', human:'€38k',
+    chat:[{user:'Process all incoming invoices from today and flag anything unusual', ai:'Processed <b>18 invoices</b> (today)<br><br>&#10003; 17 invoices validated and archived<br>&#9651; 1 flagged: INV-8829 · Amount mismatch<br>&nbsp;&nbsp;&nbsp;PO: €4,200 · Invoice: €4,850 · Diff: €650<br><br>&#8594; Payment reminders sent to 4 overdue clients<br>&#10003; VAT calculations verified on all 18'}],
+    steps:['&#10003; All invoices matched to purchase orders','&#8594; Anomaly report sent to finance manager','&#10003; Monthly reconciliation complete','&#8594; Supplier statements auto-reconciled'],
+    stats:[['Invoices/day','200+'],['Processing','8 sec'],['Error rate','0%']],
+    tasks:['Processes and archives invoices automatically','Validates amounts, VAT and purchase orders','Sends payment reminders to overdue clients','Flags mismatches and anomalies instantly']
+  }
+];
+
+function buildPanel(idx){
+  var panel = document.getElementById('role-'+idx);
+  if(!panel || panel.dataset.built) return;
+  var d = roleDefs[idx];
+  if(!d) return;
+  var chat = d.chat[0];
+  var stepsHtml = d.steps.map(function(s){
+    return '<div style="opacity:0;transition:opacity 0.4s;display:flex;gap:8px;align-items:flex-start;" class="role-step"><span style="font-size:10px;color:rgba(255,255,255,0.4);font-family:monospace;">'+s+'</span></div>';
+  }).join('');
+  var statsHtml = d.stats.map(function(s){
+    return '<div style="text-align:center;"><div style="font-size:16px;font-weight:600;color:#fff;">'+s[1]+'</div><div style="font-size:9px;color:rgba(255,255,255,0.3);">'+s[0]+'</div></div>';
+  }).join('');
+  var tasksHtml = d.tasks.map(function(t){
+    return '<li style="display:flex;gap:8px;"><span style="color:#1a4a7a;font-weight:700;">&#10003;</span>'+t+'</li>';
+  }).join('');
+
+  panel.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);align-items:start;">'
+  +'<div style="background:#0a0a0b;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);box-shadow:0 20px 60px rgba(0,0,0,0.3);">'
+  +'<div style="padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:7px;"><div style="width:8px;height:8px;border-radius:50%;background:#FF5F57;"></div><div style="width:8px;height:8px;border-radius:50%;background:#FFBD2E;"></div><div style="width:8px;height:8px;border-radius:50%;background:#28C840;"></div><div style="flex:1;text-align:center;font-size:10px;color:rgba(255,255,255,0.25);font-family:monospace;">'+d.label+' · live</div><div style="width:5px;height:5px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;"></div></div>'
+  +'<div style="padding:16px;display:flex;flex-direction:column;gap:10px;min-height:280px;">'
+  +'<div style="align-self:flex-end;background:rgba(255,255,255,0.1);border-radius:12px 12px 2px 12px;padding:8px 12px;font-size:11px;color:#fff;max-width:80%;">'+chat.user+'</div>'
+  +'<div style="align-self:flex-start;display:flex;gap:8px;max-width:92%;"><div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#1a4a7a,#2878c8);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;margin-top:2px;">AI</div>'
+  +'<div id="'+d.feed+'-ai" style="background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;padding:10px 12px;font-size:11px;color:rgba(255,255,255,0.8);line-height:1.6;opacity:0;transition:opacity 0.6s;">'+chat.ai+'</div></div>'
+  +'<div id="'+d.feed+'-steps" style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">'+stepsHtml+'</div>'
+  +'</div>'
+  +'<div style="padding:12px 16px;border-top:1px solid rgba(255,255,255,0.05);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">'+statsHtml+'</div>'
+  +'</div>'
+  +'<div style="display:flex;flex-direction:column;gap:14px;">'
+  +'<div style="background:var(--white);border:1px solid var(--gray200);border-radius:14px;padding:22px;"><div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray400);margin-bottom:12px;">What it does</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--gray800);">'+tasksHtml+'</ul></div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">'
+  +'<div style="background:var(--white);border:1px solid var(--gray200);border-radius:12px;padding:18px 16px;"><div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray400);margin-bottom:8px;">Human hire</div><div style="font-family:var(--serif);font-size:26px;color:var(--gray400);text-decoration:line-through;line-height:1;margin-bottom:3px;">'+d.human+'<span style="font-size:12px;">/yr</span></div><div style="font-size:10px;color:var(--gray400);">+ benefits + overhead</div></div>'
+  +'<div style="background:linear-gradient(145deg,#1a4a7a,#2878c8);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;"><div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.1),transparent 70%);"></div><div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">AI Agent</div><div style="font-family:var(--serif);font-size:26px;color:#fff;line-height:1;margin-bottom:3px;">€10k<span style="font-size:12px;">/yr</span></div><div style="font-size:10px;color:rgba(255,255,255,0.55);">24/7 · zero overhead</div></div>'
+  +'</div>'
+  +'<a href="https://calendly.com/ap-apcw/" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;padding:13px 20px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;">Deploy this agent &rarr;</a>'
+  +'</div></div>';
+  panel.dataset.built = '1';
+}
+
+function roleSwitch(idx, btn){
+  document.querySelectorAll('.role-panel').forEach(function(p){ p.style.display='none'; });
+  document.querySelectorAll('.role-tab').forEach(function(b){ b.classList.remove('role-tab-active'); });
+  document.getElementById('role-'+idx).style.display='block';
+  btn.classList.add('role-tab-active');
+  if(idx === 0){ animateSMM(); }
+  else { buildPanel(idx); animatePanel(idx); }
+}
+
+function animatePanel(idx){
+  var d = roleDefs[idx];
+  if(!d) return;
+  // Show AI response after 800ms
+  setTimeout(function(){
+    var ai = document.getElementById(d.feed+'-ai');
+    if(ai) ai.style.opacity='1';
+    // Then steps
+    var steps = document.querySelectorAll('#role-'+idx+' .role-step');
+    steps.forEach(function(s,i){
+      setTimeout(function(){ s.style.opacity='1'; }, 600 + i*700);
+    });
+  }, 800);
+}
+
+document.addEventListener('DOMContentLoaded', function(){ animateSMM(); });
+</script>
+
+<!-- ── CTA + FOOTER ── -->
+<div style="position:relative;overflow:hidden;background:var(--white);">
+  <div aria-hidden="true" style="position:absolute;bottom:-0.1em;left:50%;transform:translateX(-50%);font-family:'Instrument Serif',Georgia,serif;font-size:clamp(180px,23vw,320px);font-weight:400;line-height:1;letter-spacing:-0.03em;white-space:nowrap;pointer-events:none;z-index:0;user-select:none;color:rgba(0,0,0,0.055);">APCW</div>
+  <div class="cta-canvas" style="position:relative;z-index:2;">
+<section class="cta-sec">
+  <div class="cta-slbl">Ready for the next step?</div>
+  <h2 class="cta-h2">Stop hiring for problems<br><em>AI can solve for you.</em></h2>
+  <p class="cta-sub">30 minutes. No sales pitch. Just an open conversation about your AI opportunities.</p>
+  <div class="cta-btns">
+    <a href="https://cal.com/ahmet-pehlivan/30min" class="btn btn-wp" style="padding:14px 36px;font-size:15px;" target="_blank">Book a Meeting →</a>
+    <a href="/cdn-cgi/l/email-protection#4c2d3c0c2d3c2f3b622939" class="btn btn-wg" style="padding:14px 36px;font-size:15px;">Send an Email</a>
+  </div>
+  <div class="cta-contact">
+    <a href="/cdn-cgi/l/email-protection#2948596948594a5e074c5c" class="cc-i">
+      <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg><span class="__cf_email__" data-cfemail="7716073716071400591202">[email&#160;protected]</span>
+    </a>
+    <a href="https://cal.com/ahmet-pehlivan/30min" class="cc-i" target="_blank">
+      <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendly
+    </a>
+    <div class="cc-i">
+      <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Frankfurt, Germany
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer style="position:relative;z-index:2;">
+  <div class="mw">
+    <div class="ft">
+      <div><div class="flogo">APCW</div><p class="ftag">You don't need more people. You need smarter operations — and I build them.</p></div>
+      <div><div class="fcol-t">Services</div><ul class="flinks"><li><a href="#services">AI Strategy</a></li><li><a href="#services">Implementation</a></li><li><a href="#services">Workshops</a></li></ul></div>
+      <div><div class="fcol-t">Company</div><ul class="flinks"><li><a href="#about">About APCW</a></li><li><a href="#results">Case Studies</a></li><li><a href="https://www.linkedin.com/in/ahmet-pehlivan-6bb825369/" target="_blank">LinkedIn</a></li></ul></div>
+      <div><div class="fcol-t">Contact</div><ul class="flinks"><li><a href="https://cal.com/ahmet-pehlivan/30min" target="_blank">Book a Call</a></li><li><a href="/cdn-cgi/l/email-protection#e58495a584958692cb8090"><span class="__cf_email__" data-cfemail="aacbdaeacbdac9dd84cfdf">[email&#160;protected]</span></a></li><li><a href="https://apcw.eu/imprint" target="_blank">Legal Notice</a></li><li><a href="#" onclick="document.getElementById('privacy-policy').scrollIntoView({behavior:'smooth'});return false;">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="fb" style="padding-top:28px;border-top:1px solid var(--gr
